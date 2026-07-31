@@ -367,9 +367,55 @@ document.addEventListener('DOMContentLoaded', () => {
       if (link.closest('.blog-filter-btn') || link.closest('[data-blog-filter]')) return;
       if (link.closest('form[data-demo-form]')) return;
       if (link.closest('.back-to-top')) return;
+      if (link.closest('.breadcrumb-custom')) return;
       e.preventDefault();
       window.location.href = '404.html';
     });
   }
 
 });
+
+
+  /* ---------------- Homepage 80G Tax Calculator ---------------- */
+  window.calcTax = function(amt, btnEl) {
+    if (btnEl) {
+      document.querySelectorAll('.tax-amt-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      const customInput = document.getElementById('customTaxAmt');
+      if (customInput) customInput.value = amt;
+    }
+    
+    let numAmt = parseFloat(amt) || 0;
+    if (numAmt < 0) numAmt = 0;
+    
+    // 80G allows 50% deduction of donation amount from taxable income. At 30% tax slab:
+    const taxDeduction = numAmt * 0.50 * 0.30;
+    const netCost = numAmt - taxDeduction;
+    
+    const taxSavedEl = document.getElementById('calcTaxSaved');
+    const netCostEl = document.getElementById('calcNetCost');
+    const titleEl = document.getElementById('calcImpactTitle');
+    const descEl = document.getElementById('calcImpactDesc');
+    
+    if (taxSavedEl) taxSavedEl.textContent = '₹' + Math.round(taxDeduction).toLocaleString();
+    if (netCostEl) netCostEl.textContent = '₹' + Math.round(netCost).toLocaleString();
+    
+    if (titleEl && descEl) {
+      if (numAmt >= 50000) {
+        titleEl.textContent = "1 Full Solar Borehole Unit Funded";
+        descEl.textContent = "Provides clean drinking water for an entire village of 450 residents for 15+ years.";
+      } else if (numAmt >= 25000) {
+        titleEl.textContent = "Full-Year Schooling for 5 Girls";
+        descEl.textContent = "Covers tuition, uniforms, digital tablet, and daily transport for 5 rural students.";
+      } else if (numAmt >= 12000) {
+        titleEl.textContent = "Emergency Relief Kit for 6 Families";
+        descEl.textContent = "Provides 1 month of food rations, clean water purification kits, and emergency shelter.";
+      } else if (numAmt >= 5000) {
+        titleEl.textContent = "100 Meals + Medical Checkup";
+        descEl.textContent = "Delivers nutritional meals and mobile clinic diagnostic screening for 4 children.";
+      } else {
+        titleEl.textContent = "50 Meals Provided + School Supplies";
+        descEl.textContent = "Covers 1 month of clean drinking water and nutritious meals for 2 children in need.";
+      }
+    }
+  };
