@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — Stackly</title>
+<meta name="description" content="Create a free Stackly account to track your donations and impact over time.">
+<link rel="icon" href="logo_gold.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="no-dark-hero">
+
+<div class="preloader"><span class="ring-mark"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#244B41" stroke-width="2"/><circle cx="30" cy="30" r="26" fill="none" stroke="#F4B324" stroke-width="2" stroke-dasharray="90 200"/><circle cx="30" cy="30" r="4" fill="#F4B324"/></svg></span></div>
+
+<!-- ============ AUTH NAVBAR ============ -->
+<nav class="navbar-stackly is-scrolled d-lg-none">
+  <div class="container-xl nav-inner">
+    <a href="index.html" class="navbar-brand">
+      <img src="logo_gold.webp" alt="Stackly Logo" class="brand-logo-img">
+    </a>
+    <div class="nav-actions">
+      <button class="navbar-toggler-custom" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="index.html">
+      <img src="logo_gold.webp" alt="Stackly Logo" class="mobile-menu-brand-img">
+    </a>
+    <button class="close-btn" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="mobile-menu-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+
+    <a href="donation.html">Donation</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+  </div>
+</div>
+
+<a href="index.html" class="auth-back-btn d-none d-lg-flex" aria-label="Back to home"><i class="bi bi-arrow-left"></i></a>
+
+<!-- ============ AUTH SPLIT LAYOUT ============ -->
+<div class="auth-wrap">
+  <div class="auth-visual">
+    <img src="images/home1.webp" alt="Community members uniting for change">
+    <div class="auth-visual-content">
+      <h2 style="color:var(--paper); font-size:2.2rem;">Join 48,000 donors<br>tracking real,<br>traceable impact.</h2>
+      <p class="mt-3" style="color:rgba(244,248,246,.8); max-width:400px;">Free to join. See exactly where every gift goes, from your first donation onward.</p>
+    </div>
+  </div>
+  <div class="auth-form-side">
+    <div class="auth-box reveal-up">
+      <div class="auth-logo-center">
+        <a href="index.html"><img src="logo_gold.webp" alt="Stackly Logo" style="height:48px; width:auto;"></a>
+      </div>
+      <div class="eyebrow">Get started</div>
+      <h1 style="font-size:2.2rem;">Create your account</h1>
+
+      <div class="d-flex justify-content-center gap-2 mt-4 mb-4">
+        <button type="button" class="role-pill active" data-role="donor" onclick="setRole(this,'donor')">
+          <i class="bi bi-gift me-1"></i> Donor
+        </button>
+        <button type="button" class="role-pill" data-role="partner" onclick="setRole(this,'partner')">
+          <i class="bi bi-people me-1"></i> Field Partner
+        </button>
+      </div>
+
+      <form class="form-stackly" onsubmit="event.preventDefault(); if (document.getElementById('regPw').value !== document.getElementById('regConfirmPw').value) { document.getElementById('regConfirmPw').style.borderColor='#dc3545'; return; } setTimeout(() => window.location.href='login.html', 800);">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label>First name</label>
+            <input type="text" id="regFirstName" class="form-control" placeholder="Jhb" value="Jhb" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" required>
+          </div>
+          <div class="col-md-6">
+            <label>Last name</label>
+            <input type="text" class="form-control" placeholder="Supporter" value="Supporter" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" required>
+          </div>
+          <div class="col-12">
+            <label>Email address</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="jhb@gmail.com" value="jhb@gmail.com" required>
+          </div>
+          <div class="col-12">
+            <label>Password</label>
+            <div class="position-relative">
+              <input type="password" id="regPw" class="form-control" placeholder="At least 8 characters" value="••••••••" required style="padding-right:48px !important;">
+              <button type="button" class="pw-toggle" data-target="#regPw" aria-label="Toggle password" style="position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--ink-soft); cursor:pointer; z-index:10; font-size:1.1rem; padding:6px;"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="col-12">
+            <label>Confirm Password</label>
+            <div class="position-relative">
+              <input type="password" id="regConfirmPw" class="form-control" placeholder="Re-enter password" value="••••••••" required style="padding-right:48px !important;">
+              <button type="button" class="pw-toggle" data-target="#regConfirmPw" aria-label="Toggle confirm password" style="position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--ink-soft); cursor:pointer; z-index:10; font-size:1.1rem; padding:6px;"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-check mt-3 mb-4">
+          <input class="form-check-input" type="checkbox" id="terms" checked required>
+          <label class="form-check-label" for="terms" style="font-family:var(--font-body); text-transform:none; letter-spacing:0; font-size:.85rem; color:var(--ink-soft);">I agree to the Terms of Service and Privacy Policy</label>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-block">Create Account <i class="bi bi-arrow-up-right"></i></button>
+      </form>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          const form = document.getElementById('regForm');
+          if (form) {
+            form.addEventListener('submit', function(e) {
+              e.preventDefault();
+              const email = document.getElementById('regEmail').value || 'jhb@gmail.com';
+              const name = document.getElementById('regFirstName').value || 'Jhb';
+              localStorage.setItem('userEmail', email);
+              localStorage.setItem('userName', name);
+              window.location.href = 'dashboard.html';
+            });
+          }
+        });
+      </script>
+
+      <p class="mt-3 text-center">Already registered? <a href="login.html" class="text-gold" style="text-decoration:underline; font-weight:600;">Log in instead</a></p>
+
+      <div class="d-flex align-items-center gap-3 my-4">
+        <div class="divider-line flex-grow-1"></div>
+        <span style="font-size:.78rem; font-weight:600; color:var(--ink-soft);">OR CONTINUE WITH</span>
+        <div class="divider-line flex-grow-1"></div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-6"><button class="btn btn-outline-ink btn-block" onclick="window.location.href='404.html'"><i class="bi bi-google"></i> Google</button></div>
+        <div class="col-6"><button class="btn btn-outline-ink btn-block" onclick="window.location.href='404.html'"><i class="bi bi-apple"></i> Apple</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+function setRole(el, role) {
+  document.querySelectorAll('.role-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+
+
+<button type="button" class="back-to-top" aria-label="Back to top" onclick="event.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); return false;"><i class="bi bi-arrow-up"></i></button>
+</body>
+</html>

@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donor Dashboard — Stackly</title>
+<meta name="description" content="Donor portal dashboard tracking contributions, 80G tax receipts, live field updates, and impact reports.">
+<link rel="icon" href="logo_gold.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* Mobile Sidebar Drawer Adjustments */
+  @media (max-width: 991.98px) {
+    .dashboard-layout { flex-direction: column; }
+    .dashboard-sidebar {
+      position: fixed;
+      top: 0;
+      left: -290px;
+      width: 280px;
+      height: 100vh;
+      z-index: 1050;
+      transition: left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 0 30px rgba(0,0,0,0.3);
+    }
+    .dashboard-sidebar.show-sidebar { left: 0; }
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 27, 22, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1040;
+      display: none;
+    }
+    .sidebar-overlay.show { display: block; }
+    .dashboard-main { padding: 20px 16px; }
+  }
+
+  .dash-tab-panel {
+    display: none;
+  }
+  .dash-tab-panel.active-panel {
+    display: block;
+    animation: fadeInTab 0.4s ease-out;
+  }
+
+  @keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .table-custom-dash th {
+    background: var(--paper-alt);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .table-custom-dash td {
+    padding: 16px;
+    vertical-align: middle;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .timeline-live-item {
+    position: relative;
+    padding-left: 28px;
+    padding-bottom: 24px;
+    border-left: 2px solid var(--gold);
+  }
+  .timeline-live-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+  }
+</style>
+</head>
+<body style="background:#F4F8F6;">
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="dashboard-layout">
+  
+  <!-- ============ SIDEBAR NAVIGATION ============ -->
+  <aside class="dashboard-sidebar" id="dashSidebar">
+    <div>
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <a href="index.html" class="dash-logo-box text-decoration-none w-100 m-0">
+          <img src="logo_gold.webp" alt="Stackly Logo" class="dash-logo-img">
+        </a>
+        <button class="btn-close d-lg-none ms-2" id="closeSidebar" aria-label="Close sidebar"></button>
+      </div>
+
+      <ul class="dash-nav-list">
+        <li class="dash-nav-item active" data-tab="tab-dashboard">
+          <a href="#dashboard"><i class="bi bi-grid-fill"></i> Dashboard</a>
+        </li>
+        <li class="dash-nav-item" data-tab="tab-impact">
+          <a href="#impact"><i class="bi bi-gift-fill"></i> My Impact</a>
+        </li>
+        <li class="dash-nav-item" data-tab="tab-receipts">
+          <a href="#receipts"><i class="bi bi-file-earmark-check-fill"></i> Tax Receipts (80G)</a>
+        </li>
+        <li class="dash-nav-item" data-tab="tab-tracking">
+          <a href="#tracking"><i class="bi bi-geo-alt-fill"></i> Live Field Tracking</a>
+        </li>
+        <li class="dash-nav-item" data-tab="tab-reports">
+          <a href="#reports"><i class="bi bi-file-earmark-bar-graph-fill"></i> Impact Reports</a>
+        </li>
+        <li class="dash-nav-item" data-tab="tab-settings">
+          <a href="#settings"><i class="bi bi-gear-fill"></i> Account Settings</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="mt-4 pt-3 border-top">
+      <a href="login.html" class="dash-logout-btn">
+        <i class="bi bi-box-arrow-left"></i> Log Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN CONTENT AREA ============ -->
+  <main class="dashboard-main">
+    
+    <!-- Mobile Top Navigation Bar -->
+    <div class="d-lg-none d-flex align-items-center justify-content-between mb-3 p-3 bg-white rounded-4 shadow-sm border">
+      <button class="btn btn-outline-dark btn-sm rounded-circle" id="openSidebar"><i class="bi bi-list fs-5"></i></button>
+      <img src="logo_gold.webp" style="height:32px; width:auto;" alt="Stackly">
+      <div class="dash-avatar-circle" style="width:34px;height:34px;font-size:.9rem;" id="mobileAvatar">J</div>
+    </div>
+
+    <!-- Top Header Bar -->
+    <div class="dash-top-header">
+      <div>
+        <h1 class="font-display m-0" style="font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight:700; color:var(--forest-dk);" id="tabTitle">Dashboard</h1>
+        <p class="text-muted m-0" style="font-size:.88rem; font-weight:500;" id="tabSubTitle">Welcome back! Here is your personal giving and impact summary.</p>
+      </div>
+
+      <!-- Logged-In User Profile Pill (Top Right) -->
+      <div class="dash-user-profile d-none d-md-flex">
+        <div class="dash-avatar-circle" id="userAvatar">J</div>
+        <div class="dash-user-meta">
+          <span class="dash-user-name" id="userName">Jhb</span>
+          <span class="dash-user-email" id="userEmail">jhb@gmail.com</span>
+          <div><span class="dash-role-badge">DONOR</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- TAB 1: DASHBOARD OVERVIEW (DEFAULT) -->
+    <!-- ================================================================= -->
+    <div class="dash-tab-panel active-panel" id="tab-dashboard">
+      <div class="row g-4">
+        
+        <!-- Left Column: Stat Cards Stack -->
+        <div class="col-lg-3 d-flex flex-column gap-3">
+          <div class="stat-card-box">
+            <div class="stat-card-label">Total Contributions</div>
+            <div class="stat-card-val">₹<span data-counter="18230">0</span></div>
+            <div class="mt-2" style="font-size:.78rem; color:var(--brand-emerald); font-weight:600;"><i class="bi bi-arrow-up-right"></i> +12% from last month</div>
+          </div>
+
+          <div class="stat-card-box">
+            <div class="stat-card-label">Tax Saved (80G)</div>
+            <div class="stat-card-val">₹<span data-counter="9553">0</span></div>
+            <div class="mt-2" style="font-size:.78rem; color:var(--ink-soft); font-weight:500;">Auto-generated receipts</div>
+          </div>
+
+          <div class="stat-card-box">
+            <div class="stat-card-label">Causes Supported</div>
+            <div class="stat-card-val"><span data-counter="25">0</span></div>
+            <div class="mt-2" style="font-size:.78rem; color:var(--brand-amber); font-weight:600;">Across 6 regions</div>
+          </div>
+
+          <div class="stat-card-box">
+            <div class="stat-card-label">Active Field Tracking</div>
+            <div class="stat-card-val"><span data-counter="1">0</span></div>
+            <div class="mt-2" style="font-size:.78rem; color:var(--brand-emerald); font-weight:600;"><i class="bi bi-broadcast me-1"></i> Kaduna Well (Live)</div>
+          </div>
+        </div>
+
+        <!-- Middle Column: Main Giving History Chart & Breakdown -->
+        <div class="col-lg-6">
+          <div class="card-stackly p-4 h-100" style="border-radius:24px; background:#FFFFFF; border:1px solid var(--line);">
+            
+            <!-- Chart Header & Filters -->
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+              <h2 style="font-size:1.35rem; font-weight:700; margin:0;">Giving History</h2>
+              <div class="d-flex gap-2" data-chart-filters>
+                <button class="btn btn-sm btn-outline-ink rounded-pill py-1 px-3" style="font-size:.78rem; font-weight:600;">Post 60 Days</button>
+                <button class="btn btn-sm btn-outline-ink rounded-pill py-1 px-3" style="font-size:.78rem; font-weight:600;">Post 30 Days</button>
+                <button class="btn btn-sm btn-gold rounded-pill py-1 px-3 active" style="font-size:.78rem; font-weight:700;">Last Week</button>
+                <button class="btn btn-sm btn-outline-ink rounded-pill py-1 px-3" style="font-size:.78rem; font-weight:600;">7 Days</button>
+              </div>
+            </div>
+
+            <!-- Custom Animated Bar Chart -->
+            <div class="chart-bar-container">
+              <div class="chart-bar-col">
+                <div class="chart-bar-fill" style="height:65%;" data-val="₹1.2k"></div>
+                <span class="chart-bar-label">Jan</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-fill" style="height:48%;" data-val="₹900"></div>
+                <span class="chart-bar-label">Feb</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-fill" style="height:78%;" data-val="₹1.8k"></div>
+                <span class="chart-bar-label">Mar</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-fill" style="height:62%;" data-val="₹1.4k"></div>
+                <span class="chart-bar-label">Apr</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-fill" style="height:42%;" data-val="₹800"></div>
+                <span class="chart-bar-label">May</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-fill" style="height:92%;" data-val="₹2.5k"></div>
+                <span class="chart-bar-label">Jun</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-fill" style="height:55%;" data-val="₹1.1k"></div>
+                <span class="chart-bar-label">Jul</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-fill" style="height:80%;" data-val="₹2.0k"></div>
+                <span class="chart-bar-label">Aug</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-fill" style="height:88%;" data-val="₹2.3k"></div>
+                <span class="chart-bar-label">Sep</span>
+              </div>
+            </div>
+
+            <!-- Bottom Breakdown: Donut Chart + Frequently Supported Causes -->
+            <div class="row align-items-center mt-4 pt-3 border-top">
+              <div class="col-md-5">
+                <div class="fw-bold mb-3" style="font-size:.9rem;">Cause Category Overview</div>
+                <div class="d-flex align-items-center gap-3">
+                  <div class="donut-circle-wrap flex-shrink-0">
+                    <svg viewBox="0 0 36 36" width="90" height="90">
+                      <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#E67E43" stroke-width="4.5" stroke-dasharray="50, 100" />
+                      <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#268D78" stroke-width="4.5" stroke-dasharray="30, 100" stroke-dashoffset="-50" />
+                      <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#F4B324" stroke-width="4.5" stroke-dasharray="20, 100" stroke-dashoffset="-80" />
+                    </svg>
+                  </div>
+                  <div style="font-size:.78rem;">
+                    <div class="d-flex align-items-center gap-2 mb-1"><span style="width:10px;height:10px;border-radius:50%;background:#268D78;"></span> Clean Water (50%)</div>
+                    <div class="d-flex align-items-center gap-2 mb-1"><span style="width:10px;height:10px;border-radius:50%;background:#E67E43;"></span> Education (30%)</div>
+                    <div class="d-flex align-items-center gap-2"><span style="width:10px;height:10px;border-radius:50%;background:#F4B324;"></span> Emergency Relief (20%)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-7 mt-3 mt-md-0 border-start ps-md-4">
+                <div class="fw-bold mb-3" style="font-size:.9rem;">Top Supported Causes</div>
+                <div class="d-flex flex-column gap-2" style="font-size:.82rem;">
+                  <div>
+                    <div class="d-flex justify-content-between mb-1">
+                      <span class="fw-semibold">Kaduna Water Well</span>
+                      <span class="fw-bold text-gold">78%</span>
+                    </div>
+                    <div class="progress-track" style="height:6px;"><div class="progress-fill" data-width="78%" style="background:var(--brand-emerald);"></div></div>
+                  </div>
+                  <div>
+                    <div class="d-flex justify-content-between mb-1">
+                      <span class="fw-semibold">Girls' Scholarship Fund</span>
+                      <span class="fw-bold text-gold">68%</span>
+                    </div>
+                    <div class="progress-track" style="height:6px;"><div class="progress-fill" data-width="68%" style="background:var(--brand-amber);"></div></div>
+                  </div>
+                  <div>
+                    <div class="d-flex justify-content-between mb-1">
+                      <span class="fw-semibold">Assam Flood Relief</span>
+                      <span class="fw-bold text-gold">55%</span>
+                    </div>
+                    <div class="progress-track" style="height:6px;"><div class="progress-fill" data-width="55%" style="background:var(--gold);"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right Column: Field Partners & Officers -->
+        <div class="col-lg-3">
+          <div class="card-stackly p-4 h-100" style="border-radius:24px; background:#FFFFFF; border:1px solid var(--line);">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h2 style="font-size:1.25rem; font-weight:700; margin:0;">Top Field Officers</h2>
+              <i class="bi bi-three-dots text-muted"></i>
+            </div>
+
+            <div class="d-flex flex-column gap-3">
+              <div class="d-flex align-items-center justify-content-between p-2 rounded-3" style="background:var(--paper-alt);">
+                <div class="d-flex align-items-center gap-3">
+                  <div style="width:38px;height:38px;border-radius:50%;background:rgba(38,141,120,0.18);color:var(--brand-emerald);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem;">KM</div>
+                  <div>
+                    <strong style="font-size:.88rem; display:block;">Kathryn Murphy</strong>
+                    <span style="font-size:.75rem; color:var(--ink-soft);">Water Program Lead</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-light rounded-circle p-1" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-play-fill text-gold"></i></button>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between p-2 rounded-3" style="background:var(--paper-alt);">
+                <div class="d-flex align-items-center gap-3">
+                  <div style="width:38px;height:38px;border-radius:50%;background:rgba(244,179,36,0.2);color:var(--forest-dk);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem;">JW</div>
+                  <div>
+                    <strong style="font-size:.88rem; display:block;">Jenny Wilson</strong>
+                    <span style="font-size:.75rem; color:var(--ink-soft);">Education Director</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-light rounded-circle p-1" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-play-fill text-gold"></i></button>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between p-2 rounded-3" style="background:var(--paper-alt);">
+                <div class="d-flex align-items-center gap-3">
+                  <div style="width:38px;height:38px;border-radius:50%;background:rgba(230,126,67,0.18);color:var(--brand-amber);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem;">DR</div>
+                  <div>
+                    <strong style="font-size:.88rem; display:block;">Dianne Russell</strong>
+                    <span style="font-size:.75rem; color:var(--ink-soft);">Relief Officer</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-light rounded-circle p-1" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-play-fill text-gold"></i></button>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between p-2 rounded-3" style="background:var(--paper-alt);">
+                <div class="d-flex align-items-center gap-3">
+                  <div style="width:38px;height:38px;border-radius:50%;background:rgba(38,141,120,0.18);color:var(--brand-emerald);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem;">KW</div>
+                  <div>
+                    <strong style="font-size:.88rem; display:block;">Kristin Watson</strong>
+                    <span style="font-size:.75rem; color:var(--ink-soft);">Solar Grid Engineer</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-light rounded-circle p-1" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-play-fill text-gold"></i></button>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between p-2 rounded-3" style="background:var(--paper-alt);">
+                <div class="d-flex align-items-center gap-3">
+                  <div style="width:38px;height:38px;border-radius:50%;background:rgba(244,179,36,0.2);color:var(--forest-dk);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem;">KL</div>
+                  <div>
+                    <strong style="font-size:.88rem; display:block;">Lisa Watson</strong>
+                    <span style="font-size:.75rem; color:var(--ink-soft);">Mobile Clinic Lead</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-light rounded-circle p-1" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-play-fill text-gold"></i></button>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-top text-center">
+              <a href="contact.html" class="link-arrow" style="font-size:.85rem;">Contact Field Team <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Section: Hot Causes / Urgent Campaigns -->
+      <div class="mt-5">
+        <h2 class="font-display mb-4" style="font-size:1.8rem; font-weight:700; color:var(--forest-dk);">Hot Causes &amp; Urgent Campaigns</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card-stackly p-3 background-white h-100" style="border-radius:20px; border:1px solid var(--line);">
+              <div class="d-flex gap-3 align-items-center">
+                <img src="images/img_28.webp" style="width:70px;height:70px;border-radius:14px;object-fit:cover;" alt="Water Well">
+                <div>
+                  <strong style="font-size:.95rem; display:block;">Kaduna Clean Water</strong>
+                  <span style="font-size:.8rem; color:var(--ink-soft);">72% funded · ₹18.4L</span>
+                  <div class="mt-2"><a href="donation.html" class="btn btn-gold btn-sm py-1 px-3" style="font-size:.78rem;">Give Again <i class="bi bi-plus-lg"></i></a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card-stackly p-3 background-white h-100" style="border-radius:20px; border:1px solid var(--line);">
+              <div class="d-flex gap-3 align-items-center">
+                <img src="images/img_29.webp" style="width:70px;height:70px;border-radius:14px;object-fit:cover;" alt="Girls Scholarship">
+                <div>
+                  <strong style="font-size:.95rem; display:block;">Girls' Scholarship</strong>
+                  <span style="font-size:.8rem; color:var(--ink-soft);">58% funded · ₹9.2L</span>
+                  <div class="mt-2"><a href="donation.html" class="btn btn-gold btn-sm py-1 px-3" style="font-size:.78rem;">Give Again <i class="bi bi-plus-lg"></i></a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card-stackly p-3 background-white h-100" style="border-radius:20px; border:1px solid var(--line);">
+              <div class="d-flex gap-3 align-items-center">
+                <img src="images/img_30.webp" style="width:70px;height:70px;border-radius:14px;object-fit:cover;" alt="Assam Flood">
+                <div>
+                  <strong style="font-size:.95rem; display:block;">Assam Flood Response</strong>
+                  <span style="font-size:.8rem; color:var(--ink-soft);">91% funded · ₹41L</span>
+                  <div class="mt-2"><a href="donation.html" class="btn btn-gold btn-sm py-1 px-3" style="font-size:.78rem;">Give Again <i class="bi bi-plus-lg"></i></a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- TAB 2: MY IMPACT (CONTRIBUTIONS HISTORY) -->
+    <!-- ================================================================= -->
+    <div class="dash-tab-panel" id="tab-impact">
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <div class="stat-card-box">
+            <div class="stat-card-label">Total Gifts Delivered</div>
+            <div class="stat-card-val"><span data-counter="14">0</span></div>
+            <div class="mt-2" style="font-size:.78rem; color:var(--brand-emerald); font-weight:600;">100% Milestone Verified</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card-box">
+            <div class="stat-card-label">Families Reached</div>
+            <div class="stat-card-val"><span data-counter="340">0</span></div>
+            <div class="mt-2" style="font-size:.78rem; color:var(--brand-amber); font-weight:600;">Across 4 States</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card-box">
+            <div class="stat-card-label">Total Amount Given</div>
+            <div class="stat-card-val">₹<span data-counter="18230">0</span></div>
+            <div class="mt-2" style="font-size:.78rem; color:var(--gold-dk); font-weight:600;">Instant 80G Verified</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-stackly p-4 bg-white" style="border-radius:24px; border:1px solid var(--line);">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+          <h2 style="font-size:1.35rem; font-weight:700; margin:0;">Contribution History</h2>
+          <a href="donation.html" class="btn btn-gold btn-sm">New Donation <i class="bi bi-plus-lg"></i></a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-custom-dash w-100">
+            <thead>
+              <tr>
+                <th>Transaction ID</th>
+                <th>Campaign Name</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Field Status</th>
+                <th>Receipt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="font-mono" style="font-size:.82rem;">#STK-94810</span></td>
+                <td><strong>Kaduna Clean Water Wells</strong></td>
+                <td>24 Jul 2026</td>
+                <td><strong class="text-gold">₹5,000</strong></td>
+                <td>UPI (GPay)</td>
+                <td><span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">Drilling Completed</span></td>
+                <td><a href="#" class="btn btn-sm btn-outline-dark"><i class="bi bi-download"></i> PDF</a></td>
+              </tr>
+              <tr>
+                <td><span class="font-mono" style="font-size:.82rem;">#STK-89241</span></td>
+                <td><strong>Girls' Scholarship Fund</strong></td>
+                <td>12 Jun 2026</td>
+                <td><strong class="text-gold">₹2,500</strong></td>
+                <td>Credit Card</td>
+                <td><span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill">Books Delivered</span></td>
+                <td><a href="#" class="btn btn-sm btn-outline-dark"><i class="bi bi-download"></i> PDF</a></td>
+              </tr>
+              <tr>
+                <td><span class="font-mono" style="font-size:.82rem;">#STK-77192</span></td>
+                <td><strong>Assam Flood Emergency</strong></td>
+                <td>02 May 2026</td>
+                <td><strong class="text-gold">₹10,000</strong></td>
+                <td>Netbanking</td>
+                <td><span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">Rations Distributed</span></td>
+                <td><a href="#" class="btn btn-sm btn-outline-dark"><i class="bi bi-download"></i> PDF</a></td>
+              </tr>
+              <tr>
+                <td><span class="font-mono" style="font-size:.82rem;">#STK-65403</span></td>
+                <td><strong>Rural Solar Micro-Grids</strong></td>
+                <td>18 Mar 2026</td>
+                <td><strong class="text-gold">₹730</strong></td>
+                <td>UPI (PhonePe)</td>
+                <td><span class="badge bg-info-subtle text-info border border-info-subtle px-3 py-2 rounded-pill">Grid Live</span></td>
+                <td><a href="#" class="btn btn-sm btn-outline-dark"><i class="bi bi-download"></i> PDF</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- TAB 3: TAX RECEIPTS (80G) -->
+    <!-- ================================================================= -->
+    <div class="dash-tab-panel" id="tab-receipts">
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <div class="card-stackly p-4 bg-white h-100" style="border-radius:24px; border:1px solid var(--line);">
+            <div class="eyebrow mb-2">Tax Exemption Summary</div>
+            <h2 style="font-size:1.6rem; font-weight:700;">FY 2026–2027 80G Savings</h2>
+            <div class="display-5 font-display text-gold fw-bold my-3">₹9,553.00</div>
+            <p style="font-size:.9rem; color:var(--ink-soft);">All donations made on Stackly are eligible for up to 50% deduction under Section 80G of the Income Tax Act.</p>
+            <button class="btn btn-gold mt-2"><i class="bi bi-file-earmark-zip-fill me-2"></i> Download Annual Tax Package (ZIP)</button>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card-stackly p-4 bg-forest text-white h-100" style="border-radius:24px; background:var(--forest-dk);">
+            <div class="eyebrow mb-2" style="background:rgba(244,179,36,0.2); color:var(--gold); border-color:var(--gold);">PAN Verification</div>
+            <h2 style="color:var(--paper); font-size:1.4rem;">PAN Card Status: <span class="text-gold">Verified</span></h2>
+            <p class="mt-3" style="font-size:.9rem; color:rgba(244,248,246,0.85);">PAN: <strong>ABCDE1234F</strong> — Registered for automatic Form 10BE filing with the Income Tax Department.</p>
+            <div class="mt-4 pt-3 border-top border-secondary d-flex justify-content-between align-items-center">
+              <span style="font-size:.85rem; color:rgba(244,248,246,0.7);">Need to update PAN?</span>
+              <a href="#settings" class="btn btn-outline-light btn-sm" onclick="switchDashTab('tab-settings')">Edit PAN in Settings</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-stackly p-4 bg-white" style="border-radius:24px; border:1px solid var(--line);">
+        <h2 style="font-size:1.35rem; font-weight:700; margin-bottom:20px;">Issued 80G Certificates</h2>
+        <div class="table-responsive">
+          <table class="table table-custom-dash w-100">
+            <thead>
+              <tr>
+                <th>Certificate No.</th>
+                <th>Financial Year</th>
+                <th>Eligible Amount</th>
+                <th>Tax Benefit (Approx)</th>
+                <th>Issuance Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="font-mono" style="font-size:.82rem;">#80G-2026-0941</span></td>
+                <td>2026–2027 Q1</td>
+                <td><strong>₹17,500.00</strong></td>
+                <td><strong class="text-gold">₹8,750.00</strong></td>
+                <td>01 Jul 2026</td>
+                <td><a href="#" class="btn btn-sm btn-gold"><i class="bi bi-file-earmark-pdf-fill me-1"></i> Download 80G</a></td>
+              </tr>
+              <tr>
+                <td><span class="font-mono" style="font-size:.82rem;">#80G-2025-4412</span></td>
+                <td>2025–2026 Annual</td>
+                <td><strong>₹1,606.00</strong></td>
+                <td><strong class="text-gold">₹803.00</strong></td>
+                <td>05 Apr 2026</td>
+                <td><a href="#" class="btn btn-sm btn-gold"><i class="bi bi-file-earmark-pdf-fill me-1"></i> Download 80G</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- TAB 4: LIVE FIELD TRACKING -->
+    <!-- ================================================================= -->
+    <div class="dash-tab-panel" id="tab-tracking">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="card-stackly p-4 bg-white h-100" style="border-radius:24px; border:1px solid var(--line);">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <span class="badge-mono bg-success-subtle text-success border-success-subtle mb-2"><i class="bi bi-broadcast me-1"></i> Live Field Feed</span>
+                <h2 style="font-size:1.4rem; font-weight:700; margin:0;">Kaduna Borehole #4 Drilling</h2>
+              </div>
+              <span class="font-mono text-muted" style="font-size:.8rem;">GPS: 10.5225° N, 7.4383° E</span>
+            </div>
+
+            <div class="position-relative rounded-4 overflow-hidden mb-4" style="height:300px;">
+              <img src="images/img_31.webp" style="width:100%;height:100%;object-fit:cover;" alt="Well Drilling">
+              <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(9,27,22,0.85) 100%);"></div>
+              <div style="position:absolute; bottom:16px; left:20px; color:#FFFFFF;">
+                <div class="fw-bold" style="font-size:1.05rem;">Milestone 3 of 4: Aquifer Reached</div>
+                <div style="font-size:.82rem; opacity:.9;">Verified by Kathryn Murphy · 3 hours ago</div>
+              </div>
+            </div>
+
+            <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:16px;">Milestone Timeline</h3>
+            <div class="timeline-live-item">
+              <div class="fw-bold" style="font-size:.92rem;">Site Geological Survey Completed</div>
+              <div class="text-muted" style="font-size:.8rem;">02 Jul 2026 · Hydro-geologist signed off borehole depth at 45m</div>
+            </div>
+            <div class="timeline-live-item">
+              <div class="fw-bold" style="font-size:.92rem;">Rig Assembly &amp; Casing Installation</div>
+              <div class="text-muted" style="font-size:.8rem;">14 Jul 2026 · Stainless steel filter mesh placed</div>
+            </div>
+            <div class="timeline-live-item" style="border-left-color:var(--brand-emerald);">
+              <div class="fw-bold text-success" style="font-size:.92rem;">Water Flow &amp; Purity Testing (ACTIVE)</div>
+              <div class="text-muted" style="font-size:.8rem;">24 Jul 2026 · Solar submersible pump installed</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card-stackly p-4 bg-white h-100" style="border-radius:24px; border:1px solid var(--line);">
+            <h2 style="font-size:1.25rem; font-weight:700; margin-bottom:16px;">Field Officer Dispatch Notes</h2>
+            <div class="p-3 mb-3 rounded-3" style="background:var(--paper-alt); border-left:4px solid var(--gold);">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <img src="images/img_32.webp" style="width:32px;height:32px;border-radius:50%;" alt="">
+                <strong style="font-size:.88rem;">Daniel Osei (Program Lead)</strong>
+              </div>
+              <p class="m-0" style="font-size:.85rem; color:var(--ink-soft); line-height:1.55;">"Flow rate tested at 24 liters per minute. Village water committee trained 5 operators today."</p>
+            </div>
+
+            <div class="p-3 rounded-3" style="background:var(--paper-alt); border-left:4px solid var(--brand-emerald);">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <img src="images/img_33.webp" style="width:32px;height:32px;border-radius:50%;" alt="">
+                <strong style="font-size:.88rem;">Meera Iyer (Field Auditor)</strong>
+              </div>
+              <p class="m-0" style="font-size:.85rem; color:var(--ink-soft); line-height:1.55;">"Financial ledger reconciled for Tranche 2 release. 100% receipts matched with vendor invoices."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- TAB 5: IMPACT REPORTS -->
+    <!-- ================================================================= -->
+    <div class="dash-tab-panel" id="tab-reports">
+      <div class="card-stackly p-4 bg-white mb-4" style="border-radius:24px; border:1px solid var(--line);">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div>
+            <span class="eyebrow mb-2">Audited Ledgers</span>
+            <h2 style="font-size:1.5rem; font-weight:700; margin:0;">Quarterly Financial &amp; Program Audits</h2>
+          </div>
+          <button class="btn btn-gold btn-sm"><i class="bi bi-download me-1"></i> Download 2026 Master Report</button>
+        </div>
+        <p style="font-size:.9rem; color:var(--ink-soft); max-width:640px;">All Stackly financial ledgers are independently verified by KPMG LLP and published with line-item bank statements for public inspection.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card-stackly p-4 bg-white" style="border-radius:20px; border:1px solid var(--line);">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="fw-bold" style="font-size:1.1rem;">2026 Q2 Impact &amp; Financial Ledger</div>
+              <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill">Audited</span>
+            </div>
+            <p style="font-size:.88rem; color:var(--ink-soft);">Covers ₹4.2Cr distributed across clean water, girls' education, and flood relief programs.</p>
+            <a href="#" class="btn btn-outline-dark btn-sm w-100 mt-2"><i class="bi bi-file-earmark-pdf me-1"></i> Download PDF (4.2 MB)</a>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card-stackly p-4 bg-white" style="border-radius:20px; border:1px solid var(--line);">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="fw-bold" style="font-size:1.1rem;">2026 Q1 Annual Transparency Report</div>
+              <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill">Audited</span>
+            </div>
+            <p style="font-size:.88rem; color:var(--ink-soft);">Complete breakdown of program efficiency scores, vendor receipts, and field officer logs.</p>
+            <a href="#" class="btn btn-outline-dark btn-sm w-100 mt-2"><i class="bi bi-file-earmark-pdf me-1"></i> Download PDF (3.8 MB)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- TAB 6: ACCOUNT SETTINGS -->
+    <!-- ================================================================= -->
+    <div class="dash-tab-panel" id="tab-settings">
+      <div class="card-stackly p-4 bg-white" style="border-radius:24px; border:1px solid var(--line); max-width:800px;">
+        <h2 style="font-size:1.4rem; font-weight:700; margin-bottom:20px;">Profile &amp; Preferences</h2>
+        <form class="form-stackly" id="settingsForm">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label>First Name</label>
+              <input type="text" id="setFirstName" class="form-control" value="Jhb" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" required>
+            </div>
+            <div class="col-md-6">
+              <label>Last Name</label>
+              <input type="text" class="form-control" value="Supporter" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" required>
+            </div>
+            <div class="col-md-6">
+              <label>Email Address</label>
+              <input type="email" id="setEmail" class="form-control" value="jhb@gmail.com" required>
+            </div>
+            <div class="col-md-6">
+              <label>Phone Number</label>
+              <input type="tel" class="form-control" value="+91 98765 43210" oninput="this.value = this.value.replace(/[a-zA-Z]/g, '')">
+            </div>
+            <div class="col-md-6">
+              <label>PAN Card Number (For 80G Receipts)</label>
+              <input type="text" class="form-control" value="ABCDE1234F" style="text-transform:uppercase;">
+            </div>
+            <div class="col-md-6">
+              <label>Preferred Communication</label>
+              <select class="form-select">
+                <option selected>Monthly Email Summary</option>
+                <option>WhatsApp Instant Updates</option>
+                <option>Quarterly Audited Reports Only</option>
+              </select>
+            </div>
+            <div class="col-12 mt-4 pt-3 border-top">
+              <button type="submit" class="btn btn-gold">Save Changes <i class="bi bi-check-circle-fill ms-1"></i></button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Tab Navigation Helper
+  function switchDashTab(tabId) {
+    // Hide all panels
+    document.querySelectorAll('.dash-tab-panel').forEach(panel => {
+      panel.classList.remove('active-panel');
+    });
+
+    // Deactivate all sidebar nav items
+    document.querySelectorAll('.dash-nav-item').forEach(item => {
+      item.classList.remove('active');
+    });
+
+    // Show target panel
+    const targetPanel = document.getElementById(tabId);
+    if (targetPanel) {
+      targetPanel.classList.add('active-panel');
+    }
+
+    // Highlight target sidebar nav item
+    const targetNavItem = document.querySelector(`[data-tab="${tabId}"]`);
+    if (targetNavItem) {
+      targetNavItem.classList.add('active');
+    }
+
+    // Dynamic Title Update
+    const titleMap = {
+      'tab-dashboard': { title: 'Dashboard', sub: 'Welcome back! Here is your personal giving and impact summary.' },
+      'tab-impact': { title: 'My Impact & Contributions', sub: 'Track every rupee given and the milestones achieved in real time.' },
+      'tab-receipts': { title: 'Tax Receipts (80G)', sub: 'Download Section 80G tax exemption certificates and annual filings.' },
+      'tab-tracking': { title: 'Live Field Tracking', sub: 'GPS-verified photos, videos, and dispatches directly from field teams.' },
+      'tab-reports': { title: 'Quarterly Impact Reports', sub: 'Independently audited financial ledgers published by KPMG LLP.' },
+      'tab-settings': { title: 'Account Settings', sub: 'Manage your profile, PAN verification, and notification preferences.' }
+    };
+
+    if (titleMap[tabId]) {
+      document.getElementById('tabTitle').textContent = titleMap[tabId].title;
+      document.getElementById('tabSubTitle').textContent = titleMap[tabId].sub;
+    }
+
+    // Close mobile sidebar if open
+    document.getElementById('dashSidebar').classList.remove('show-sidebar');
+    document.getElementById('sidebarOverlay').classList.remove('show');
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // All content buttons except sidebar nav go to 404
+    document.querySelector('.dashboard-main').addEventListener('click', function(e) {
+      const link = e.target.closest('a, button');
+      if (link && !link.closest('.dash-nav-item') && !link.closest('.dash-logout-btn') && !link.closest('.dash-logo-box') && !link.closest('.sidebar-overlay') && !link.closest('#openSidebar') && !link.closest('#closeSidebar')) {
+        e.preventDefault();
+        window.location.href = '404.html';
+      }
+    });
+    // Read logged-in user email and name from localStorage or fallback
+    const storedEmail = localStorage.getItem('userEmail') || 'jhb@gmail.com';
+    const emailEl = document.getElementById('userEmail');
+    if (emailEl) emailEl.textContent = storedEmail;
+
+    const setEmailInput = document.getElementById('setEmail');
+    if (setEmailInput) setEmailInput.value = storedEmail;
+
+    const username = storedEmail.split('@')[0];
+    const formattedName = username.charAt(0).toUpperCase() + username.slice(1);
+    const nameEl = document.getElementById('userName');
+    if (nameEl) nameEl.textContent = formattedName;
+
+    const avatarEl = document.getElementById('userAvatar');
+    if (avatarEl) avatarEl.textContent = formattedName.charAt(0).toUpperCase();
+
+    const mobileAvatar = document.getElementById('mobileAvatar');
+    if (mobileAvatar) mobileAvatar.textContent = formattedName.charAt(0).toUpperCase();
+
+    // Attach Click Handlers to Sidebar Items
+    document.querySelectorAll('[data-tab]').forEach(item => {
+      item.addEventListener('click', function(e) {
+        e.preventDefault();
+        const tabId = this.getAttribute('data-tab');
+        switchDashTab(tabId);
+      });
+    });
+
+    // Mobile Sidebar Toggle
+    const openBtn = document.getElementById('openSidebar');
+    const closeBtn = document.getElementById('closeSidebar');
+    const sidebar = document.getElementById('dashSidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    if (openBtn && sidebar && overlay) {
+      openBtn.addEventListener('click', () => {
+        sidebar.classList.add('show-sidebar');
+        overlay.classList.add('show');
+      });
+    }
+
+    if (closeBtn && sidebar && overlay) {
+      closeBtn.addEventListener('click', () => {
+        sidebar.classList.remove('show-sidebar');
+        overlay.classList.remove('show');
+      });
+    }
+
+    if (overlay) {
+      overlay.addEventListener('click', () => {
+        sidebar.classList.remove('show-sidebar');
+        overlay.classList.remove('show');
+      });
+    }
+
+    // Profile Settings Form Save
+    const settingsForm = document.getElementById('settingsForm');
+    if (settingsForm) {
+      settingsForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const newEmail = document.getElementById('setEmail').value;
+        const newName = document.getElementById('setFirstName').value;
+        localStorage.setItem('userEmail', newEmail);
+        localStorage.setItem('userName', newName);
+
+        if (emailEl) emailEl.textContent = newEmail;
+        if (nameEl) nameEl.textContent = newName;
+        if (avatarEl) avatarEl.textContent = newName.charAt(0).toUpperCase();
+
+        alert('Settings saved successfully!');
+      });
+    }
+  });
+</script>
+
+<button type="button" class="back-to-top" aria-label="Back to top" onclick="event.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); return false;"><i class="bi bi-arrow-up"></i></button>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate — Stackly</title>
+<meta name="description" content="Make a one-time or monthly donation to Stackly campaigns. 100% transparent, 80G tax-deductible with instant receipts.">
+<link rel="icon" href="logo_gold.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="preloader"><span class="ring-mark"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#244B41" stroke-width="2"/><circle cx="30" cy="30" r="26" fill="none" stroke="#F4B324" stroke-width="2" stroke-dasharray="90 200"/><circle cx="30" cy="30" r="4" fill="#F4B324"/></svg></span></div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar-stackly">
+  <div class="container-xl nav-inner">
+    <a href="index.html" class="navbar-brand">
+      <img src="logo_gold.webp" alt="Stackly Logo" class="brand-logo-img">
+    </a>
+    <div class="nav-links-desktop">
+      <a href="index.html" class="nav-link-custom">Home</a>
+      <a href="about.html" class="nav-link-custom">About</a>
+
+      <a href="donation.html" class="nav-link-custom active">Donation</a>
+      <a href="blog.html" class="nav-link-custom">Blog</a>
+      <a href="contact.html" class="nav-link-custom">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="nav-link-custom d-none d-lg-inline">Login</a>
+      <button class="navbar-toggler-custom" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="index.html">
+      <img src="logo_gold.webp" alt="Stackly Logo" class="mobile-menu-brand-img">
+    </a>
+    <button class="close-btn" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="mobile-menu-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+
+    <a href="donation.html" class="active">Donation</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+  </div>
+</div>
+
+<!-- ============ PAGE HERO ============ -->
+<header class="page-hero" style="padding-bottom:70px;">
+  <img class="hero-bg-img" src="images/hero_donation.webp" alt="Community members joining hands in unity">
+  <div class="hero-bg-grad"></div>
+  <div class="container-xl page-hero-entrance">
+    <div class="breadcrumb-custom"><a href="index.html">Home</a><i class="bi bi-chevron-right" style="font-size:.6rem;"></i><span>Donation</span></div>
+    <h1 style="max-width:640px;">Ninety seconds to<br>change <span class="italic-accent">someone's week.</span></h1>
+    <p class="lead mt-4" style="max-width:520px;">Choose a cause, pick an amount, and see your 80G tax receipt and impact tracking arrive within minutes.</p>
+  </div>
+</header>
+
+<!-- ============ INTERACTIVE DONATION FORM & SIDEBAR ============ -->
+<section class="bg-white" style="padding-top:60px; padding-bottom:70px;">
+  <div class="container-xl">
+    <div class="row g-5 align-items-start">
+      
+      <!-- Donation Form Column -->
+      <div class="col-lg-7">
+        <form class="form-stackly" data-demo-form>
+          <div class="card-stackly" style="padding:40px 36px; border-radius:24px; border:1px solid var(--line);">
+            
+            <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
+              <div>
+                <span class="eyebrow mb-1">Secure Checkout</span>
+                <h2 style="font-size:1.5rem; font-weight:700; margin:0;">Select Your Gift Details</h2>
+              </div>
+              <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill"><i class="bi bi-shield-lock-fill me-1"></i> 80G Tax Eligible</span>
+            </div>
+
+            <div class="mb-4">
+              <label>Choose a campaign</label>
+              <select class="form-select">
+                <option>Wells for Kaduna Villages — Water &amp; Sanitation</option>
+                <option>Girls' Scholarship Fund — Education</option>
+                <option>Flood Response — Assam — Emergency Relief</option>
+                <option>Rural Solar Micro-Grids — Clean Energy</option>
+                <option selected>Where it's needed most (General Fund)</option>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label>Frequency</label>
+              <div class="toggle-pill-group">
+                <span class="toggle-pill active">One-time Gift</span>
+                <span class="toggle-pill">Monthly Member</span>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label>Amount (INR)</label>
+              <div class="amount-pill-grid mb-3" data-amount-group>
+                <div class="amount-pill" data-amount="500">₹500</div>
+                <div class="amount-pill active" data-amount="1000">₹1,000</div>
+                <div class="amount-pill" data-amount="2500">₹2,500</div>
+                <div class="amount-pill" data-amount="5000">₹5,000</div>
+                <div class="amount-pill" data-amount="10000">₹10,000</div>
+              </div>
+              <input type="number" id="customAmount" class="form-control" placeholder="Or enter custom amount in ₹" value="1000">
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label>Full Name (For 80G Receipt)</label>
+                <input type="text" class="form-control" placeholder="Jordan Fernandes" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" required>
+              </div>
+              <div class="col-md-6">
+                <label>Email Address</label>
+                <input type="email" class="form-control" placeholder="you@email.com" required>
+              </div>
+              <div class="col-md-6">
+                <label>PAN Card Number (Optional)</label>
+                <input type="text" class="form-control" placeholder="ABCDE1234F" style="text-transform:uppercase;">
+              </div>
+              <div class="col-md-6">
+                <label>Phone Number</label>
+                <input type="tel" class="form-control" placeholder="+91 98765 43210" oninput="this.value = this.value.replace(/[a-zA-Z]/g, '')">
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label>Payment Method</label>
+              <div class="row g-3" data-pay-group>
+                <div class="col-4">
+                  <label class="pay-method active">
+                    <input type="radio" name="pay" style="display:none;" checked>
+                    <i class="bi bi-credit-card"></i><span style="font-size:.88rem; font-weight:600;">Card</span>
+                  </label>
+                </div>
+                <div class="col-4">
+                  <label class="pay-method">
+                    <input type="radio" name="pay" style="display:none;">
+                    <i class="bi bi-phone"></i><span style="font-size:.88rem; font-weight:600;">UPI</span>
+                  </label>
+                </div>
+                <div class="col-4">
+                  <label class="pay-method">
+                    <input type="radio" name="pay" style="display:none;">
+                    <i class="bi bi-wallet2"></i><span style="font-size:.88rem; font-weight:600;">Wallet</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="anonGift">
+              <label class="form-check-label" for="anonGift" style="font-family:var(--font-body); text-transform:none; letter-spacing:0; font-size:.9rem; color:var(--ink-soft);">Make this an anonymous gift on public ledgers</label>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-block py-3" style="font-size:1.05rem; font-weight:700;">Complete Donation <i class="bi bi-arrow-up-right"></i></button>
+            <p class="mt-3 text-center" style="font-size:.8rem; color:var(--ink-soft);"><i class="bi bi-lock-fill text-gold me-1"></i> 256-bit SSL Encrypted · 80G Tax Deductible Receipt Sent Instantly</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Column: Campaign Spotlight & Impact Breakdown -->
+      <div class="col-lg-5">
+        <div class="card-stackly reveal-up mb-4" style="background:var(--paper-alt); border:1px solid var(--line); padding:32px; border-radius:24px;">
+          <div class="mb-3">
+            <h3 style="font-size:1.1rem; margin:0;">Rural Solar Micro-Grids</h3>
+            <p class="mt-1 m-0" style="font-size:.85rem; color:var(--ink-soft);">Powering 14 village schools in Bihar</p>
+          </div>
+          <div class="progress-track mb-2" style="height:8px;"><div class="progress-fill" data-width="84%"></div></div>
+          <div class="cause-meta d-flex justify-content-between" style="font-size:.85rem; font-weight:600;"><span>₹14.2L raised</span><span class="text-gold">84% of ₹16.8L</span></div>
+        </div>
+
+        <div class="card-stackly reveal-up mb-4" style="background:var(--canopy); border:none; color:var(--paper); padding:32px; border-radius:24px;">
+          <h3 style="color:var(--paper); font-size:1.15rem; margin-bottom:16px;">What your gift accomplishes</h3>
+          <ul class="d-flex flex-column gap-3 p-0 m-0">
+            <li class="d-flex justify-content-between align-items-center pb-2" style="border-bottom:1px solid rgba(244,248,246,.15);">
+              <span class="fw-bold" style="color:var(--gold);">₹500</span>
+              <span style="font-size:.88rem; color:rgba(244,248,246,.85);">Clean water for 1 family / mo</span>
+            </li>
+            <li class="d-flex justify-content-between align-items-center pb-2" style="border-bottom:1px solid rgba(244,248,246,.15);">
+              <span class="fw-bold" style="color:var(--gold);">₹1,000</span>
+              <span style="font-size:.88rem; color:rgba(244,248,246,.85);">School supplies for 4 students</span>
+            </li>
+            <li class="d-flex justify-content-between align-items-center pb-2" style="border-bottom:1px solid rgba(244,248,246,.15);">
+              <span class="fw-bold" style="color:var(--gold);">₹2,500</span>
+              <span style="font-size:.88rem; color:rgba(244,248,246,.85);">Emergency food kit for 1 household</span>
+            </li>
+            <li class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold" style="color:var(--gold);">₹10,000</span>
+              <span style="font-size:.88rem; color:rgba(244,248,246,.85);">Quarter milestone of 1 well pump</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="d-flex align-items-center gap-3 reveal-up p-3 mb-3" style="background:var(--white); border:1px solid var(--line); border-radius:20px;">
+          <div class="d-flex">
+            <img src="images/img_34.webp" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--paper);margin-right:-10px;" alt="Donor">
+            <img src="images/img_35.webp" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--paper);margin-right:-10px;" alt="Donor">
+            <img src="images/img_36.webp" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--paper);" alt="Donor">
+          </div>
+          <span style="font-size:.88rem; font-weight:600; color:var(--ink-soft);">312 donors contributed this week</span>
+        </div>
+
+        <!-- Trust Card 1: 80G Tax Exemption Guarantee -->
+        <div class="card-stackly reveal-up mb-3" style="background:linear-gradient(135deg, rgba(38,141,120,0.08) 0%, rgba(244,179,36,0.08) 100%); border:1px solid rgba(38,141,120,0.25); padding:24px; border-radius:24px;">
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--brand-emerald);color:#FFF;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;"><i class="bi bi-file-earmark-check-fill"></i></div>
+            <div>
+              <h4 style="font-size:1rem; margin:0; font-weight:700;">80G Tax Exemption Guarantee</h4>
+              <span style="font-size:.78rem; color:var(--brand-emerald); font-weight:600;">50% Tax Deduction under Sec 80G</span>
+            </div>
+          </div>
+          <p class="mt-2" style="font-size:.85rem; color:var(--ink-soft); line-height:1.55;">
+            Your donation receipt is generated instantly upon payment. Form 10BE certificate is filed directly with the Income Tax Department for hassle-free tax filing.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span class="badge bg-white text-dark border px-2 py-1" style="font-size:.74rem;"><i class="bi bi-shield-check text-success me-1"></i> Form 10BE Ready</span>
+            <span class="badge bg-white text-dark border px-2 py-1" style="font-size:.74rem;"><i class="bi bi-patch-check text-primary me-1"></i> NGO Darpan Reg.</span>
+          </div>
+        </div>
+
+        <!-- Trust Card 2: Milestone Escrow Protection -->
+        <div class="card-stackly reveal-up" style="background:var(--white); border:1px solid var(--line); padding:24px; border-radius:24px;">
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(230,126,67,0.15);color:var(--brand-amber);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;"><i class="bi bi-shield-lock-fill"></i></div>
+            <div>
+              <h4 style="font-size:1rem; margin:0; font-weight:700;">Milestone Escrow Protection</h4>
+              <span style="font-size:.78rem; color:var(--brand-amber); font-weight:600;">100% Verified Field Allocation</span>
+            </div>
+          </div>
+          <p class="mt-2" style="font-size:.85rem; color:var(--ink-soft); line-height:1.55;">
+            Funds are released to field partners in milestone tranches after GPS photo proof of delivery is verified by independent auditors.
+          </p>
+          <div class="d-flex align-items-center justify-content-between mt-3 pt-2 border-top" style="font-size:.8rem; font-weight:600; color:var(--ink-soft);">
+            <span><i class="bi bi-lock-fill me-1 text-gold"></i> 256-Bit SSL Encrypted</span>
+            <span class="text-gold">48h Refund Policy</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEW FEATURED SECTION: DONOR IMPACT TIER COMPARISON MATRIX ============ -->
+<section class="bg-alt py-5">
+  <div class="container-xl">
+    <div class="section-head center">
+      <div class="eyebrow" style="justify-content:center;">Direct Impact Tiers</div>
+      <h2>Choose your giving level and see<br>the exact tangible outcome.</h2>
+    </div>
+
+    <div class="row g-4" data-stagger>
+      
+      <!-- Tier 1 -->
+      <div class="col-md-4" data-stagger-item>
+        <div class="card-stackly p-0 overflow-hidden h-100" style="border-radius:24px; border:1px solid var(--line); background:#FFFFFF;">
+          <div style="height:190px; overflow:hidden;">
+            <img src="images/img_37.webp" alt="School learning materials tier" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+          <div class="p-4">
+            <span class="badge-mono mb-2" style="background:rgba(38,141,120,0.18); color:var(--forest-dk);">Education Supporter</span>
+            <h3 style="font-size:1.3rem; font-weight:700; color:var(--brand-emerald);">₹500 / mo</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Provides full textbook sets, uniform vouchers, and solar studying lanterns for 2 rural students.</p>
+            <ul class="mt-3 p-0 d-flex flex-column gap-2" style="font-size:.82rem;">
+              <li><i class="bi bi-check2 text-success me-1"></i> Instant 80G Tax Receipt</li>
+              <li><i class="bi bi-check2 text-success me-1"></i> Quarterly Student Report</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tier 2 -->
+      <div class="col-md-4" data-stagger-item>
+        <div class="card-stackly p-0 overflow-hidden h-100" style="border-radius:24px; border:2px solid var(--gold); background:#FFFFFF; box-shadow:0 12px 32px rgba(244,179,36,0.15);">
+          <div style="height:190px; overflow:hidden; position:relative;">
+            <img src="images/img_38.webp" alt="Clean water aquifer pump tier" style="width:100%; height:100%; object-fit:cover;">
+            <span class="position-absolute top-0 end-0 m-3 badge bg-warning text-dark font-mono">Most Popular</span>
+          </div>
+          <div class="p-4">
+            <span class="badge-mono mb-2" style="background:var(--forest-dk); color:var(--gold);">Clean Water Guardian</span>
+            <h3 style="font-size:1.3rem; font-weight:700; color:var(--gold-dk);">₹2,500 / mo</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Funds bio-sand filtration units and aquifer pump maintenance supplying clean water for 25 families.</p>
+            <ul class="mt-3 p-0 d-flex flex-column gap-2" style="font-size:.82rem;">
+              <li><i class="bi bi-check2 text-success me-1"></i> Instant 80G Tax Receipt</li>
+              <li><i class="bi bi-check2 text-success me-1"></i> GPS Field Water Test Certificate</li>
+              <li><i class="bi bi-check2 text-success me-1"></i> Stack Circle Membership Perks</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="col-md-4" data-stagger-item>
+        <div class="card-stackly p-0 overflow-hidden h-100" style="border-radius:24px; border:1px solid var(--line); background:#FFFFFF;">
+          <div style="height:190px; overflow:hidden;">
+            <img src="images/img_39.webp" alt="Village solar micro grid tier" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+          <div class="p-4">
+            <span class="badge-mono mb-2" style="background:rgba(230,126,67,0.18); color:var(--forest-dk);">Village Infrastructure Partner</span>
+            <h3 style="font-size:1.3rem; font-weight:700; color:var(--brand-amber);">₹10,000 / mo</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Sponsors 1/4th milestone of a complete village solar grid or mobile health van patrol clinic.</p>
+            <ul class="mt-3 p-0 d-flex flex-column gap-2" style="font-size:.82rem;">
+              <li><i class="bi bi-check2 text-success me-1"></i> Instant 80G Tax Receipt</li>
+              <li><i class="bi bi-check2 text-success me-1"></i> Named Inscription on Village Well</li>
+              <li><i class="bi bi-check2 text-success me-1"></i> Quarterly Executive Field Briefing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW YOUR DONATION ROUTES (TRANSPARENCY FLOW) ============ -->
+<section class="bg-white py-5">
+  <div class="container-xl">
+    <div class="section-head center">
+      <div class="eyebrow" style="justify-content:center;">Fund Lifecycle</div>
+      <h2>How your gift travels<br>from checkout to the field.</h2>
+    </div>
+    <div class="row g-4" data-stagger>
+      <div class="col-md-3" data-stagger-item>
+        <div class="card-stackly p-4 bg-white text-center h-100" style="border-radius:20px; border:1px solid var(--line);">
+          <div class="mx-auto mb-3" style="width:48px;height:48px;border-radius:50%;background:rgba(38,141,120,0.12);color:var(--brand-emerald);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;">1</div>
+          <h3 style="font-size:1.1rem;">Instant Receipt</h3>
+          <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Your gift is processed instantly via SSL and your 80G tax receipt is emailed.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-stagger-item>
+        <div class="card-stackly p-4 bg-white text-center h-100" style="border-radius:20px; border:1px solid var(--line);">
+          <div class="mx-auto mb-3" style="width:48px;height:48px;border-radius:50%;background:rgba(244,179,36,0.15);color:var(--gold-dk);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;">2</div>
+          <h3 style="font-size:1.1rem;">Escrow Pool</h3>
+          <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Funds are held in a transparent milestone escrow account until field targets are hit.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-stagger-item>
+        <div class="card-stackly p-4 bg-white text-center h-100" style="border-radius:20px; border:1px solid var(--line);">
+          <div class="mx-auto mb-3" style="width:48px;height:48px;border-radius:50%;background:rgba(230,126,67,0.15);color:var(--brand-amber);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;">3</div>
+          <h3 style="font-size:1.1rem;">GPS Delivery</h3>
+          <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Field officers upload geotagged photos and vendor receipts before milestone release.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-stagger-item>
+        <div class="card-stackly p-4 bg-white text-center h-100" style="border-radius:20px; border:1px solid var(--line);">
+          <div class="mx-auto mb-3" style="width:48px;height:48px;border-radius:50%;background:rgba(9,27,22,0.1);color:var(--forest-dk);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;">4</div>
+          <h3 style="font-size:1.1rem;">Audited Report</h3>
+          <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Third-party accountants audit the ledger and send you your personal impact report.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MONTHLY GIVING MEMBERSHIP ("THE STACK CIRCLE") ============ -->
+<section class="bg-white py-5">
+  <div class="container-xl">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="img-reveal rounded-4 overflow-hidden shadow-sm" style="height:310px; max-height:310px;">
+          <img src="images/img_40.webp" alt="Monthly donor community team" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="eyebrow mb-2">Monthly Partner Circle</span>
+        <h2 style="font-size: clamp(1.8rem, 2.5vw, 2.4rem);">Join 2,400 monthly donors in <span class="italic-accent">The Stack Circle.</span></h2>
+        <p class="mt-3 lead" style="font-size:1.02rem;">Monthly recurring gifts allow our field teams to plan long-term infrastructure — like drilling 45-meter boreholes or running year-long school terms — without funding gaps.</p>
+        
+        <div class="row g-3 mt-3">
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-gold fs-5"></i>
+              <span style="font-size:.9rem; font-weight:600;">Quarterly Field Photobook</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-gold fs-5"></i>
+              <span style="font-size:.9rem; font-weight:600;">Direct Field Briefings</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-gold fs-5"></i>
+              <span style="font-size:.9rem; font-weight:600;">Annual 80G Tax Digest</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-gold fs-5"></i>
+              <span style="font-size:.9rem; font-weight:600;">Cancel Anytime in 1-Tap</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-gold mt-4 px-4 py-3" onclick="window.scrollTo({top:0, behavior:'smooth'})">Become a Monthly Member <i class="bi bi-arrow-up-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CORPORATE 1:1 MATCHING PROGRAM ============ -->
+<section class="bg-canopy text-white py-5">
+  <div class="container-xl">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="eyebrow" style="background:rgba(244,179,36,0.2); color:var(--gold); border-color:var(--gold);">Employer Match</div>
+        <h2 style="color:var(--paper);">Double your impact<br>with 1:1 gift matching.</h2>
+        <p class="mt-3" style="color:rgba(244,248,246,0.85); line-height:1.65;">Over 450 corporate partners match their employees' gifts through Stackly. Enter your company name during checkout or send us your receipt for automated corporate matching.</p>
+        
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <span class="badge-mono" style="border-color:rgba(255,255,255,0.2); color:var(--paper);">Google Match</span>
+          <span class="badge-mono" style="border-color:rgba(255,255,255,0.2); color:var(--paper);">Microsoft Giving</span>
+          <span class="badge-mono" style="border-color:rgba(255,255,255,0.2); color:var(--paper);">TCS CSR</span>
+          <span class="badge-mono" style="border-color:rgba(255,255,255,0.2); color:var(--paper);">Infosys Foundation</span>
+          <span class="badge-mono" style="border-color:rgba(255,255,255,0.2); color:var(--paper);">Accenture Match</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="img-reveal rounded-4 overflow-hidden shadow-sm" style="height:280px; max-height:280px;">
+          <img src="images/img_41.webp" alt="Corporate team CSR matching collaboration" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DONATION FAQ ACCORDION ============ -->
+<section class="bg-alt py-5">
+  <div class="container-xl">
+    <div class="section-head center">
+      <div class="eyebrow" style="justify-content:center;">Donation Guarantees</div>
+      <h2>Frequently Asked Questions About Giving</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="faq-item">
+          <div class="faq-q"><h3>How is the 80G tax deduction calculated?</h3><span class="faq-icon"><i class="bi bi-plus"></i></span></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>Donations to Stackly Foundation qualify for a 50% deduction under Section 80G of the Income Tax Act. For example, if you donate ₹10,000, ₹5,000 is deductible from your taxable income.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><h3>Is my payment information secure?</h3><span class="faq-icon"><i class="bi bi-plus"></i></span></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>All payments are encrypted using 256-bit SSL encryption. We never store your full card details or banking credentials on our servers.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><h3>Can I request a refund if I entered an incorrect amount?</h3><span class="faq-icon"><i class="bi bi-plus"></i></span></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>Yes, refund requests made within 48 hours of transaction before funds are disbursed to field teams can be processed by emailing support@stackly.org.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer-stackly">
+  <div class="container-xl">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <a href="index.html" class="navbar-brand">
+          <img src="logo_gold.webp" alt="Stackly Logo" class="brand-logo-img">
+        </a>
+        <p class="mt-3 tagline" style="max-width:320px;">A transparent giving platform connecting donors with vetted, high-impact community programs worldwide.</p>
+        <div class="social-row mt-4">
+          <a href="404.html"><i class="bi bi-facebook"></i></a>
+          <a href="404.html"><i class="bi bi-instagram"></i></a>
+          <a href="404.html"><i class="bi bi-twitter-x"></i></a>
+          <a href="404.html"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4 class="font-display" style="font-size:1.05rem;">Quick Links</h4>
+        <ul class="footer-links mt-3">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="donation.html">Donation</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4 class="font-display" style="font-size:1.05rem;">Explore</h4>
+        <ul class="footer-links mt-3">
+          <li><a href="404.html">Our Mission</a></li>
+          <li><a href="404.html">Get Involved</a></li>
+          <li><a href="404.html">Success Stories</a></li>
+          <li><a href="404.html">Transparency</a></li>
+          <li><a href="404.html">Volunteer</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h4 class="font-display" style="font-size:1.05rem;">Get in Touch</h4>
+        <div class="footer-contact-item">
+          <i class="bi bi-geo-alt"></i>
+          <span>MMR Complex, Chinna Thirupathi,<br>Salem, TN 636008</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-telephone"></i>
+          <span>+91 (0) 427 492 849</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-envelope"></i>
+          <span>support@stacklycloud.com</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-globe2"></i>
+          <a href="#" style="color:#FFFFFF; text-decoration:none;">www.stacklyfoundation.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Stackly Foundation. All rights reserved.</span>
+      <a href="404.html" class="text-gold" style="font-size:.85rem; text-decoration:underline;">Privacy &amp; Cookie Settings</a>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="back-to-top" aria-label="Back to top" onclick="event.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); return false;"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

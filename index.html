@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackly — Community-Powered Giving</title>
+<meta name="description" content="Stackly is a modern giving platform connecting donors with transparent, high-impact causes around the world.">
+<link rel="icon" href="logo_gold.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="preloader"><span class="ring-mark"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#244B41" stroke-width="2"/><circle cx="30" cy="30" r="26" fill="none" stroke="#F4B324" stroke-width="2" stroke-dasharray="90 200"/><circle cx="30" cy="30" r="4" fill="#F4B324"/></svg></span></div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar-stackly">
+  <div class="container-xl nav-inner">
+    <a href="index.html" class="navbar-brand">
+      <img src="logo_gold.webp" alt="Stackly Logo" class="brand-logo-img">
+    </a>
+    <div class="nav-links-desktop">
+      <a href="index.html" class="nav-link-custom active">Home</a>
+      <a href="about.html" class="nav-link-custom">About</a>
+
+      <a href="donation.html" class="nav-link-custom">Donation</a>
+      <a href="blog.html" class="nav-link-custom">Blog</a>
+      <a href="contact.html" class="nav-link-custom">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="nav-login-btn d-none d-lg-inline">Login</a>
+      <button class="navbar-toggler-custom" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="index.html">
+      <img src="logo_gold.webp" alt="Stackly Logo" class="mobile-menu-brand-img">
+    </a>
+    <button class="close-btn" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="mobile-menu-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+
+    <a href="donation.html">Donation</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <img class="hero-bg-img" src="images/hero_about.webp" alt="Global community hands together">
+  <div class="hero-bg-grad"></div>
+  
+  <div class="container-xl">
+    <div class="row align-items-center g-5">
+      <!-- Left Column: Hero Typography -->
+      <div class="col-lg-7 hero-content hero-entrance">
+        <span class="eyebrow">Est. 2014 · Operating in 42 countries</span>
+        <h1>Small gifts,<br><span class="italic-accent">stacked together,</span><br>rebuild whole communities.</h1>
+        <p class="lead mt-4">Stackly connects everyday donors directly with vetted, on-the-ground programs — clean water wells, girls' education, and emergency flood relief — showing line-by-line where every rupee lands.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="donation.html" class="btn btn-gold hero-cta">Start Giving <i class="bi bi-arrow-up-right"></i></a>
+          <a href="about.html" class="btn btn-outline-light hero-cta">Our Story</a>
+        </div>
+
+        <div class="hero-stat-strip">
+          <div class="hero-stat"><span class="num"><span data-counter="128400">0</span>+</span><span class="label">Meals delivered this year</span></div>
+          <div class="hero-stat"><span class="num"><span data-counter="42">0</span></span><span class="label">Countries with active programs</span></div>
+          <div class="hero-stat"><span class="num">₹<span data-counter="18.6" data-decimals="1">0</span>Cr</span><span class="label">Distributed transparently</span></div>
+          <div class="hero-stat"><span class="num"><span data-counter="96">0</span>%</span><span class="label">Goes directly to field partners</span></div>
+        </div>
+      </div>
+
+      <!-- Right Column: Full View Animated NGO Circular Text Emblem -->
+      <div class="col-lg-5">
+        <div class="hero-emblem-wrap">
+          <div class="hero-ring-emblem">
+            <svg viewBox="0 0 500 500" width="100%" height="100%" class="ngo-hero-svg">
+              <defs>
+                <path id="circlePathOuter" d="M 250, 250 m -190, 0 a 190,190 0 1,1 380,0 a 190,190 0 1,1 -380,0"/>
+                <path id="circlePathInner" d="M 250, 250 m -125, 0 a 125,125 0 1,1 250,0 a 125,125 0 1,1 -250,0"/>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#268D78"/>
+                  <stop offset="45%" stop-color="#E67E43"/>
+                  <stop offset="100%" stop-color="#F4B324"/>
+                </linearGradient>
+                <linearGradient id="forestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1B5446"/>
+                  <stop offset="100%" stop-color="#091B16"/>
+                </linearGradient>
+                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="6" result="blur"/>
+                  <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                </filter>
+              </defs>
+              
+              <circle cx="250" cy="250" r="215" fill="none" stroke="rgba(244, 179, 36, 0.15)" stroke-width="1.5"/>
+              <circle cx="250" cy="250" r="190" fill="none" stroke="rgba(244, 179, 36, 0.35)" stroke-width="1" stroke-dasharray="8 8" class="spin-counter"/>
+              
+              <g class="rotating-text-ring">
+                <text fill="#FFF4DB" font-size="13" font-weight="700" letter-spacing="3.8" font-family="'Plus Jakarta Sans', sans-serif">
+                  <textPath href="#circlePathOuter" startOffset="0%">
+                    ★ TRANSPARENT GIVING ★ DIRECT COMMUNITY IMPACT ★ 100% AUDITED PLATFORM ★ REBUILDING LIVES ★
+                  </textPath>
+                </text>
+              </g>
+
+              <circle cx="250" cy="250" r="158" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.7"/>
+              <circle cx="250" cy="250" r="142" fill="none" stroke="rgba(244, 248, 246, 0.25)" stroke-width="1.5" stroke-dasharray="14 12" class="spin-slow"/>
+              
+              <g class="rotating-text-ring-reverse">
+                <text fill="url(#goldGrad)" font-size="10.5" font-weight="600" letter-spacing="2.8" font-family="'IBM Plex Mono', monospace" opacity="0.95">
+                  <textPath href="#circlePathInner" startOffset="0%">
+                    • CLEAN WATER • EDUCATION • EMERGENCY RELIEF • FOOD SECURITY •
+                  </textPath>
+                </text>
+              </g>
+
+              <circle cx="250" cy="250" r="92" fill="url(#forestGrad)" stroke="url(#goldGrad)" stroke-width="2.5" class="emblem-pulse-center"/>
+              <circle cx="250" cy="250" r="82" fill="none" stroke="rgba(244, 179, 36, 0.4)" stroke-width="1" stroke-dasharray="6 6"/>
+              
+              <g transform="translate(250, 240)">
+                <path d="M0 -14 C-8 -24 -24 -12 0 8 C24 -12 8 -24 0 -14 Z" fill="url(#goldGrad)" filter="url(#glow)"/>
+                <text y="32" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800" letter-spacing="1.5" font-family="'Plus Jakarta Sans', sans-serif">STACKLY</text>
+                <text y="46" text-anchor="middle" fill="#F4B324" font-size="8.5" font-weight="600" letter-spacing="1" font-family="'IBM Plex Mono', monospace">NGO FOUNDATION</text>
+              </g>
+
+              <circle cx="250" cy="60" r="5" fill="#F4B324" filter="url(#glow)"/>
+              <circle cx="410" cy="250" r="4" fill="#FFF4DB" filter="url(#glow)"/>
+              <circle cx="250" cy="440" r="5" fill="#F4B324" filter="url(#glow)"/>
+              <circle cx="90" cy="250" r="4" fill="#FFF4DB" filter="url(#glow)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TRUST MARQUEE ============ -->
+<div class="marquee-wrap bg-white">
+  <div class="marquee-track">
+    <span class="marquee-item">Clean Water Initiative</span>
+    <span class="marquee-item">Girls' Education Fund</span>
+    <span class="marquee-item">Emergency Relief Corps</span>
+    <span class="marquee-item">Rural Health Access</span>
+    <span class="marquee-item">Food Security Network</span>
+    <span class="marquee-item">Reforestation Project</span>
+    <span class="marquee-item">Clean Water Initiative</span>
+    <span class="marquee-item">Girls' Education Fund</span>
+    <span class="marquee-item">Emergency Relief Corps</span>
+    <span class="marquee-item">Rural Health Access</span>
+    <span class="marquee-item">Food Security Network</span>
+    <span class="marquee-item">Reforestation Project</span>
+  </div>
+</div>
+
+<!-- ============ ABOUT PREVIEW ============ -->
+<section class="bg-white">
+  <div class="container-xl">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-7">
+            <div class="img-reveal" style="border-radius:20px; overflow:hidden; height:100%; min-height:360px;">
+              <img src="images/img_43.webp" alt="Volunteers working in community program" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+          </div>
+          <div class="col-5 d-flex flex-column gap-3 justify-content-between">
+            <div class="img-reveal" style="border-radius:20px; overflow:hidden; flex:1; min-height:160px;">
+              <img src="images/img_44.webp" alt="Clean water access point" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div class="card-stackly p-4 d-flex flex-column justify-content-center" style="background:var(--gold-light); border:none; border-radius:20px;">
+              <span class="ring-progress" data-pct="83" style="width:64px;height:64px;">
+                <svg viewBox="0 0 64 64" width="64" height="64" class="ring-progress">
+                  <circle class="track" cx="32" cy="32" r="26"/>
+                  <circle class="value" cx="32" cy="32" r="26"/>
+                </svg>
+              </span>
+              <div class="mt-2 font-display" style="font-size:1.5rem; font-weight:700; color:var(--forest-dk);">83%</div>
+              <div style="font-size:.82rem; font-weight:600; color:var(--ink-soft);">program efficiency score</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="eyebrow">Who we are</div>
+        <h2>Eleven years of turning<br><span class="italic-accent">good intentions</span> into<br>measured outcomes.</h2>
+        <p class="mt-4 lead">Stackly began as a spreadsheet shared between three friends tracking flood relief in Odisha. Today it's an audited global platform connecting donors with 180+ non-profit partners — ensuring every rupee builds lasting independence.</p>
+        <ul class="mt-4 d-flex flex-column gap-3">
+          <li class="d-flex gap-3"><i class="bi bi-check-circle-fill text-gold mt-1"></i><span>Independent financial audits published quarterly</span></li>
+          <li class="d-flex gap-3"><i class="bi bi-check-circle-fill text-gold mt-1"></i><span>Field partners vetted across 42 countries</span></li>
+          <li class="d-flex gap-3"><i class="bi bi-check-circle-fill text-gold mt-1"></i><span>Real-time delivery tracking for every campaign</span></li>
+        </ul>
+        <a href="about.html" class="link-arrow mt-4">Read our full story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACTIVE CAUSES ============ -->
+<section class="bg-alt">
+  <div class="container-xl">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 section-head" style="margin-bottom:50px; max-width:none;">
+      <div>
+        <div class="eyebrow">Active campaigns</div>
+        <h2 style="max-width:520px;">Causes waiting on<br>the next contribution.</h2>
+      </div>
+      <a href="donation.html" class="link-arrow mb-2">View all campaigns <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="row g-4" data-stagger>
+      <div class="col-md-6 col-lg-4" data-stagger-item>
+        <div class="cause-card">
+          <div class="img-wrap">
+            <span class="tag">Water &amp; Sanitation</span>
+            <img src="images/img_15.webp" alt="Well pump providing clean water">
+          </div>
+          <div class="body">
+            <h3>Wells for Kaduna Villages</h3>
+            <p class="mt-2" style="font-size:.92rem;">12 boreholes bringing clean water within walking distance for 6,000 residents.</p>
+            <div class="progress-track"><div class="progress-fill" data-width="72%"></div></div>
+            <div class="cause-meta"><span>₹18.4L raised</span><span>72% of ₹25.6L</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-stagger-item>
+        <div class="cause-card">
+          <div class="img-wrap">
+            <span class="tag">Education</span>
+            <img src="images/img_45.webp" alt="Children raising hands in classroom">
+          </div>
+          <div class="body">
+            <h3>Girls' Scholarship Fund</h3>
+            <p class="mt-2" style="font-size:.92rem;">Full-year tuition, books, and transport for 340 girls across rural districts.</p>
+            <div class="progress-track"><div class="progress-fill" data-width="58%"></div></div>
+            <div class="cause-meta"><span>₹9.2L raised</span><span>58% of ₹16L</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-stagger-item>
+        <div class="cause-card">
+          <div class="img-wrap">
+            <span class="tag">Emergency Relief</span>
+            <img src="images/img_12.webp" alt="Volunteers packing relief supply boxes">
+          </div>
+          <div class="body">
+            <h3>Flood Response — Assam</h3>
+            <p class="mt-2" style="font-size:.92rem;">Emergency food, shelter kits, and medicine for 2,100 displaced families.</p>
+            <div class="progress-track"><div class="progress-fill" data-width="91%"></div></div>
+            <div class="cause-meta"><span>₹41L raised</span><span>91% of ₹45L</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEW FEATURED SECTION 1: FIELD IMPACT STORY SPOTLIGHT ============ -->
+<section class="bg-white py-5">
+  <div class="container-xl">
+    <div class="card-stackly p-0 overflow-hidden shadow-sm" style="border-radius:28px; border:1px solid var(--line); background:var(--paper-alt);">
+      <div class="row g-0 align-items-center">
+        <div class="col-lg-6">
+          <div class="img-reveal" style="height:380px; overflow:hidden;">
+            <img src="images/img_46.webp" alt="Students sitting outside newly built school in Kaduna" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+        </div>
+        <div class="col-lg-6 p-4 p-md-5">
+          <span class="badge-mono mb-2" style="background:var(--forest-dk); color:var(--gold);">Field Impact Spotlight</span>
+          <h2 style="font-size: clamp(1.6rem, 2.2vw, 2.2rem);">"Our girls don't walk 4 miles for water anymore."</h2>
+          <p class="mt-3" style="font-size:.95rem; color:var(--ink-soft); line-height:1.65;">
+            In Kaduna village, school attendance doubled within 60 days of installing solar borehole #4. Headmaster Ibrahim Musa shares how clean water transformed his classroom.
+          </p>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 gap-sm-4 mt-4 pt-3 border-top">
+            <div class="d-flex align-items-center gap-3 gap-sm-4 flex-wrap">
+              <div>
+                <div class="fw-bold font-mono text-gold" style="font-size: clamp(1.05rem, 3.5vw, 1.3rem);">210 Students</div>
+                <div style="font-size:.78rem; color:var(--ink-soft);">Enrolled in 2026</div>
+              </div>
+              <div class="border-start ps-3 ps-sm-4">
+                <div class="fw-bold font-mono text-gold" style="font-size: clamp(1.05rem, 3.5vw, 1.3rem);">100% Pass Rate</div>
+                <div style="font-size:.78rem; color:var(--ink-soft);">District Exam</div>
+              </div>
+            </div>
+            <a href="blog.html" class="btn btn-outline-dark btn-sm mt-2 mt-sm-0 ms-auto ms-sm-0">Read Story <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TARGETED REGIONAL OPERATIONS ============ -->
+<section class="bg-white py-4">
+  <div class="container-xl">
+    <div class="section-head center">
+      <div class="eyebrow" style="justify-content:center;">Targeted Operations</div>
+      <h2>Specialized impact in<br>high-priority regions.</h2>
+    </div>
+    <div class="row g-4" data-stagger>
+      <div class="col-md-6" data-stagger-item>
+        <div class="card-stackly p-0 overflow-hidden h-100" style="border-radius:24px; border:1px solid var(--line);">
+          <div class="row g-0 align-items-center h-100">
+            <div class="col-sm-5 h-100" style="min-height:220px;">
+              <img src="images/img_47.webp" alt="Rural solar panels installation" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="col-sm-7 p-4">
+              <span class="badge-mono mb-2" style="background:rgba(244,179,36,0.18); color:var(--forest-dk);">Clean Energy</span>
+              <h3 style="font-size:1.2rem;">Rural Solar Micro-Grids</h3>
+              <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft); line-height:1.6;">Powering 14 village schools and medical clinics in off-grid districts of Bihar.</p>
+              <div class="mt-3 font-mono text-gold" style="font-weight:700; font-size:.9rem;">14 Schools Solarized</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6" data-stagger-item>
+        <div class="card-stackly p-0 overflow-hidden h-100" style="border-radius:24px; border:1px solid var(--line);">
+          <div class="row g-0 align-items-center h-100">
+            <div class="col-sm-5 h-100" style="min-height:220px;">
+              <img src="images/img_03.webp" alt="Mobile healthcare checkup van" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="col-sm-7 p-4">
+              <span class="badge-mono mb-2" style="background:rgba(38,141,120,0.18); color:var(--forest-dk);">Healthcare</span>
+              <h3 style="font-size:1.2rem;">Mobile Clinic Patrols</h3>
+              <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft); line-height:1.6;">Delivering maternal healthcare and diagnostics to 4,200 remote patients annually.</p>
+              <div class="mt-3 font-mono text-gold" style="font-weight:700; font-size:.9rem;">4,200 Patients Served</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEW FEATURED SECTION 2: DISASTER RESPONSE FLEET & LOGISTICS ============ -->
+<section class="bg-alt py-5">
+  <div class="container-xl">
+    <div class="section-head center">
+      <div class="eyebrow" style="justify-content:center;">Field Infrastructure</div>
+      <h2>On-the-ground fleet ready<br>for 24-hour deployment.</h2>
+    </div>
+    <div class="row g-4" data-stagger>
+      <div class="col-md-6" data-stagger-item>
+        <div class="card-stackly p-0 overflow-hidden h-100" style="border-radius:24px; border:1px solid var(--line); background:#FFFFFF;">
+          <div class="position-relative" style="height:220px;">
+            <img src="images/img_48.webp" alt="Emergency Logistics Truck" style="width:100%; height:100%; object-fit:cover;">
+            <span class="position-absolute top-0 start-0 m-3 badge-mono" style="background:var(--forest-dk); color:var(--gold);">Emergency Fleet</span>
+          </div>
+          <div class="p-4">
+            <h3 style="font-size:1.2rem;">Rapid Flood &amp; Calamity Units</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Equipped with high-capacity water purifiers, inflatable rescue boats, and 2,000 emergency ration packs for immediate disaster relief.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6" data-stagger-item>
+        <div class="card-stackly p-0 overflow-hidden h-100" style="border-radius:24px; border:1px solid var(--line); background:#FFFFFF;">
+          <div class="position-relative" style="height:220px;">
+            <img src="images/img_20.webp" alt="Community Volunteers" style="width:100%; height:100%; object-fit:cover;">
+            <span class="position-absolute top-0 start-0 m-3 badge-mono" style="background:var(--forest-dk); color:var(--gold);">Volunteer Corps</span>
+          </div>
+          <div class="p-4">
+            <h3 style="font-size:1.2rem;">Community Aid Officers</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Over 2,000 trained local volunteers conducting village health audits, school supply distribution, and milestone photo verification.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="bg-white">
+  <div class="container-xl">
+    <div class="section-head center">
+      <div class="eyebrow" style="justify-content:center;">The process</div>
+      <h2>Three steps between your gift<br>and the person it reaches.</h2>
+    </div>
+    <div class="row g-4" data-stagger>
+      <div class="col-md-4" data-stagger-item>
+        <div class="step-item">
+          <span class="step-num">01</span>
+          <h3>Choose a cause</h3>
+          <p class="mt-2">Browse verified campaigns by region or focus area — water, education, health, or relief — each with a published budget.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-stagger-item>
+        <div class="step-item">
+          <span class="step-num">02</span>
+          <h3>Give in seconds</h3>
+          <p class="mt-2">One-time or monthly, from ₹100. Cards, UPI, and wallets supported, with instant tax receipts.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-stagger-item>
+        <div class="step-item">
+          <span class="step-num">03</span>
+          <h3>Track the impact</h3>
+          <p class="mt-2">Get delivery photos, field reports, and a running ledger showing exactly how funds were spent.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LINE-ITEM LEDGER BREAKDOWN ============ -->
+<section class="bg-canopy text-white py-5">
+  <div class="container-xl">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <div class="eyebrow" style="background:rgba(244,179,36,0.2); color:var(--gold); border-color:var(--gold);">100% Financial Clarity</div>
+        <h2 style="color:var(--paper);">Where every ₹100<br>actually lands.</h2>
+        <p class="mt-4" style="color:rgba(244,248,246,0.85); line-height:1.65;">We separate operational costs from donor contributions. 96% of every contribution routes straight to field delivery, audited quarterly by independent accountants.</p>
+        <a href="about.html" class="btn btn-gold mt-4">Download Audit Ledger <i class="bi bi-file-earmark-pdf"></i></a>
+      </div>
+      <div class="col-lg-7">
+        <div class="card-stackly p-4 p-md-5" style="background:rgba(255,255,255,0.06); backdrop-filter:blur(12px); border-radius:24px; border:1px solid rgba(255,255,255,0.12);">
+          <div class="d-flex flex-column gap-4">
+            <div>
+              <div class="d-flex justify-content-between mb-2" style="font-size:.95rem; font-weight:600;">
+                <span>Field Program Delivery &amp; Materials</span>
+                <span class="text-gold">96% (₹96.00)</span>
+              </div>
+              <div class="progress-track" style="height:10px;"><div class="progress-fill" data-width="96%" style="background:var(--gold);"></div></div>
+            </div>
+            <div>
+              <div class="d-flex justify-content-between mb-2" style="font-size:.95rem; font-weight:600;">
+                <span>Platform Maintenance &amp; Field Verification</span>
+                <span>3% (₹3.00)</span>
+              </div>
+              <div class="progress-track" style="height:10px;"><div class="progress-fill" data-width="3%" style="background:var(--brand-emerald);"></div></div>
+            </div>
+            <div>
+              <div class="d-flex justify-content-between mb-2" style="font-size:.95rem; font-weight:600;">
+                <span>Payment Gateway Processing Fees</span>
+                <span>1% (₹1.00)</span>
+              </div>
+              <div class="progress-track" style="height:10px;"><div class="progress-fill" data-width="1%" style="background:var(--brand-amber);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEW FEATURED SECTION 3: CORPORATE CSR MATCHING & TRUST BADGES ============ -->
+<section class="bg-white py-5">
+  <div class="container-xl">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="eyebrow mb-2">Institutional Partnerships</div>
+        <h2 style="font-size: clamp(1.8rem, 2.5vw, 2.4rem);">Trusted by 450+ corporate gift matching partners.</h2>
+        <p class="mt-3 lead" style="font-size:1.02rem;">When employees give on Stackly, top organizations automatically match their gifts 1:1. We integrate directly with corporate CSR programs for automated 80G receipts and audit reports.</p>
+        
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <span class="badge-mono" style="background:var(--paper-alt); border-color:var(--line);">KPMG Audited</span>
+          <span class="badge-mono" style="background:var(--paper-alt); border-color:var(--line);">NGO Darpan Verified</span>
+          <span class="badge-mono" style="background:var(--paper-alt); border-color:var(--line);">80G Tax Certified</span>
+          <span class="badge-mono" style="background:var(--paper-alt); border-color:var(--line);">ISO 27001 Secure</span>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="img-reveal rounded-4 overflow-hidden shadow-sm" style="height:290px;">
+          <img src="images/img_49.webp" alt="CSR Partnership Signing" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="bg-alt">
+  <div class="container-xl">
+    <div class="section-head center">
+      <div class="eyebrow" style="justify-content:center;">Voices from the field</div>
+      <h2>Trusted by donors and<br>partners alike.</h2>
+    </div>
+    <div class="row g-4" data-stagger>
+      <div class="col-md-4" data-stagger-item>
+        <div class="testimonial-card">
+          <span class="quote-mark">"</span>
+          <p>I've supported charities for years, but Stackly is the first one that sent me a photo of the actual well being drilled with my contribution.</p>
+          <div class="d-flex align-items-center gap-3 mt-4">
+            <div style="width:46px;height:46px;border-radius:50%;background:var(--forest-dk);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0;">AR</div>
+            <div><strong style="font-size:.9rem;">Ananya Rao</strong><div style="font-size:.78rem; color:var(--ink-soft);">Monthly donor, Bengaluru</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-stagger-item>
+        <div class="testimonial-card">
+          <span class="quote-mark">"</span>
+          <p>As a field partner, Stackly's reporting tools cut our admin time in half — donors get updates automatically instead of us drafting newsletters.</p>
+          <div class="d-flex align-items-center gap-3 mt-4">
+            <div style="width:46px;height:46px;border-radius:50%;background:var(--forest-dk);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0;">DO</div>
+            <div><strong style="font-size:.9rem;">Daniel Osei</strong><div style="font-size:.78rem; color:var(--ink-soft);">Program Lead, Accra</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-stagger-item>
+        <div class="testimonial-card">
+          <span class="quote-mark">"</span>
+          <p>Our company matches employee gifts through Stackly's corporate dashboard — setup took an afternoon, not a quarter.</p>
+          <div class="d-flex align-items-center gap-3 mt-4">
+            <div style="width:46px;height:46px;border-radius:50%;background:var(--forest-dk);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0;">PM</div>
+            <div><strong style="font-size:.9rem;">Priya Menon</strong><div style="font-size:.78rem; color:var(--ink-soft);">CSR Manager, Mumbai</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOG PREVIEW ============ -->
+<section class="bg-white">
+  <div class="container-xl">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 section-head" style="margin-bottom:50px; max-width:none;">
+      <div>
+        <div class="eyebrow">From the field journal</div>
+        <h2 style="max-width:520px;">Stories &amp; updates</h2>
+      </div>
+      <a href="blog.html" class="link-arrow mb-2">Visit the journal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="row g-4" data-stagger>
+      <div class="col-md-4" data-stagger-item>
+        <a href="blog.html" class="blog-card d-block">
+          <div class="img-wrap"><img src="images/img_53.webp" alt="Volunteers distributing food packages"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Field Notes</span><span>6 min read</span></div>
+            <h3 style="font-size:1.2rem;">Inside a 48-hour flood response</h3>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4" data-stagger-item>
+        <a href="blog.html" class="blog-card d-block">
+          <div class="img-wrap"><img src="images/img_54.webp" alt="Children in a rural classroom"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Education</span><span>4 min read</span></div>
+            <h3 style="font-size:1.2rem;">What ₹500 buys a rural classroom</h3>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4" data-stagger-item>
+        <a href="blog.html" class="blog-card d-block">
+          <div class="img-wrap"><img src="images/img_55.webp" alt="Tree planting volunteer program"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Environment</span><span>5 min read</span></div>
+            <h3 style="font-size:1.2rem;">40,000 saplings, one dry season</h3>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ACCORDION FOR FIRST-TIME DONORS ============ -->
+<section class="bg-alt py-5">
+  <div class="container-xl">
+    <div class="section-head center">
+      <div class="eyebrow" style="justify-content:center;">First-time donor questions</div>
+      <h2>Everything you need to know.</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="faq-item">
+          <div class="faq-q"><h3>How is Stackly different from traditional crowdfunding?</h3><span class="faq-icon"><i class="bi bi-plus"></i></span></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>Traditional platforms hand over funds after campaign completion. Stackly releases funds in milestone tranches as field officers upload verified proof of delivery.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><h3>Are my contributions eligible for 80G tax deductions?</h3><span class="faq-icon"><i class="bi bi-plus"></i></span></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>Yes! All contributions generate an 80G tax receipt automatically sent to your registered email upon checkout.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><h3>Can I cancel or alter a monthly recurring donation?</h3><span class="faq-icon"><i class="bi bi-plus"></i></span></div>
+          <div class="faq-a"><div class="faq-a-inner"><p>Anytime. You can pause, adjust amounts, or switch causes from your donor dashboard with one tap and no penalties.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="bg-ink">
+  <div class="container-xl text-center">
+    <div class="section-head center">
+      <span class="ring-mark d-inline-flex mb-4"><svg width="54" height="54" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="#F4B324" stroke-width="1.5"/><circle cx="17" cy="17" r="9" fill="none" stroke="#F4B324" stroke-width="1.5" stroke-dasharray="6 5"/><circle cx="17" cy="17" r="3" fill="#F4B324"/></svg></span>
+      <h2>Your first gift takes<br><span class="italic-accent">ninety seconds.</span></h2>
+      <p class="lead mt-3">No account required to give once. Create a free account to track impact over time.</p>
+    </div>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="donation.html" class="btn btn-gold">Donate Now <i class="bi bi-arrow-up-right"></i></a>
+      <a href="register.html" class="btn btn-outline-light">Create an account</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer-stackly">
+  <div class="container-xl">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <a href="index.html" class="navbar-brand">
+          <img src="logo_gold.webp" alt="Stackly Logo" class="brand-logo-img">
+        </a>
+        <p class="mt-3 tagline" style="max-width:320px;">A transparent giving platform connecting donors with vetted, high-impact community programs worldwide.</p>
+        <div class="social-row mt-4">
+          <a href="404.html"><i class="bi bi-facebook"></i></a>
+          <a href="404.html"><i class="bi bi-instagram"></i></a>
+          <a href="404.html"><i class="bi bi-twitter-x"></i></a>
+          <a href="404.html"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4 class="font-display" style="font-size:1.05rem;">Quick Links</h4>
+        <ul class="footer-links mt-3">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="donation.html">Donation</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4 class="font-display" style="font-size:1.05rem;">Explore</h4>
+        <ul class="footer-links mt-3">
+          <li><a href="404.html">Our Mission</a></li>
+          <li><a href="404.html">Get Involved</a></li>
+          <li><a href="404.html">Success Stories</a></li>
+          <li><a href="404.html">Transparency</a></li>
+          <li><a href="404.html">Volunteer</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h4 class="font-display" style="font-size:1.05rem;">Get in Touch</h4>
+        <div class="footer-contact-item">
+          <i class="bi bi-geo-alt"></i>
+          <span>MMR Complex, Chinna Thirupathi,<br>Salem, TN 636008</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-telephone"></i>
+          <span>+91 (0) 427 492 849</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-envelope"></i>
+          <span>support@stacklycloud.com</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-globe2"></i>
+          <a href="#" style="color:#FFFFFF; text-decoration:none;">www.stacklyfoundation.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Stackly Foundation. All rights reserved.</span>
+      <a href="404.html" class="text-gold" style="font-size:.85rem; text-decoration:underline;">Privacy &amp; Cookie Settings</a>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="back-to-top" aria-label="Back to top" onclick="event.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); return false;"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

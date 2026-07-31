@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Journal — Stackly</title>
+<meta name="description" content="Field dispatches, financial audits, and stories of community transformation from Stackly programs around the world.">
+<link rel="icon" href="logo_gold.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="preloader"><span class="ring-mark"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#244B41" stroke-width="2"/><circle cx="30" cy="30" r="26" fill="none" stroke="#F4B324" stroke-width="2" stroke-dasharray="90 200"/><circle cx="30" cy="30" r="4" fill="#F4B324"/></svg></span></div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar-stackly">
+  <div class="container-xl nav-inner">
+    <a href="index.html" class="navbar-brand">
+      <img src="logo_gold.webp" alt="Stackly Logo" class="brand-logo-img">
+    </a>
+    <div class="nav-links-desktop">
+      <a href="index.html" class="nav-link-custom">Home</a>
+      <a href="about.html" class="nav-link-custom">About</a>
+
+      <a href="donation.html" class="nav-link-custom">Donation</a>
+      <a href="blog.html" class="nav-link-custom active">Blog</a>
+      <a href="contact.html" class="nav-link-custom">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="nav-login-btn d-none d-lg-inline">Login</a>
+      <button class="navbar-toggler-custom" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="index.html">
+      <img src="logo_gold.webp" alt="Stackly Logo" class="mobile-menu-brand-img">
+    </a>
+    <button class="close-btn" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="mobile-menu-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+
+    <a href="donation.html">Donation</a>
+    <a href="blog.html" class="active">Blog</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+  </div>
+</div>
+
+<!-- ============ PAGE HERO ============ -->
+<header class="page-hero">
+  <img class="hero-bg-img" src="images/img_09.webp" alt="Children reading books together in community learning center">
+  <div class="hero-bg-grad"></div>
+  <div class="container-xl page-hero-entrance">
+    <div class="breadcrumb-custom"><a href="index.html">Home</a><i class="bi bi-chevron-right" style="font-size:.6rem;"></i><span>Blog Journal</span></div>
+    <h1 style="max-width:680px;">Field dispatches,<br>not <span class="italic-accent">press releases.</span></h1>
+    <p class="lead mt-4" style="max-width:560px;">First-hand reporting from project leads, financial auditors, and the communities building their own long-term independence.</p>
+  </div>
+</header>
+
+
+
+<!-- ============ INTERACTIVE CATEGORY FILTER BAR ============ -->
+<section class="bg-white py-3">
+  <div class="container-xl">
+    <div class="d-flex align-items-center justify-content-start flex-wrap gap-2 pb-3 border-bottom" data-blog-filter-bar>
+      <button class="blog-filter-btn active" data-blog-filter="all">All Stories <span class="badge-count">12</span></button>
+      <button class="blog-filter-btn" data-blog-filter="field">Field Notes <span class="badge-count">2</span></button>
+      <button class="blog-filter-btn" data-blog-filter="education">Education <span class="badge-count">3</span></button>
+      <button class="blog-filter-btn" data-blog-filter="water">Water &amp; Health <span class="badge-count">3</span></button>
+      <button class="blog-filter-btn" data-blog-filter="empowerment">Empowerment <span class="badge-count">2</span></button>
+      <button class="blog-filter-btn" data-blog-filter="environment">Environment <span class="badge-count">2</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOG ARTICLES GRID (9 UNIQUE STORIES) ============ -->
+<section class="bg-white pb-5">
+  <div class="container-xl">
+    <div class="row g-4" id="blogCardsGrid" data-stagger>
+      
+      <!-- Article 1 -->
+      <div class="col-md-6 col-lg-4 blog-grid-item" data-blog-category="field" data-stagger-item>
+        <a href="contact.html" class="blog-card d-block h-100">
+          <div class="img-wrap"><img src="images/img_12.webp" alt="Flood logistics truck in Assam"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Field Notes</span><span>6 min read</span></div>
+            <h3>Inside a 48-Hour Flood Response</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Logistics, water purifiers, and 2,100 emergency food packs delivered before floodwaters peaked.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Article 2 -->
+      <div class="col-md-6 col-lg-4 blog-grid-item" data-blog-category="education" data-stagger-item>
+        <a href="contact.html" class="blog-card d-block h-100">
+          <div class="img-wrap"><img src="images/img_13.webp" alt="Students studying with solar lighting"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Education</span><span>4 min read</span></div>
+            <h3>What ₹500 Buys a Rural Classroom</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Breakdown of learning kits, solar lanterns, and textbook bundles distributed to 340 students.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Article 3 -->
+      <div class="col-md-6 col-lg-4 blog-grid-item" data-blog-category="environment" data-stagger-item>
+        <a href="contact.html" class="blog-card d-block h-100">
+          <div class="img-wrap"><img src="images/img_14.webp" alt="Volunteers planting saplings in dry season"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Environment</span><span>5 min read</span></div>
+            <h3>40,000 Saplings, One Dry Season</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Community-led agroforestry restoring soil moisture and fruit harvests across 14 villages.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Article 4 -->
+      <div class="col-md-6 col-lg-4 blog-grid-item" data-blog-category="water" data-stagger-item>
+        <a href="contact.html" class="blog-card d-block h-100">
+          <div class="img-wrap"><img src="images/img_15.webp" alt="Village clean water well pump"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Water &amp; Health</span><span>7 min read</span></div>
+            <h3>Borehole #4 Reaches 45 Meters</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Geological survey logs and clean aquifer flow test results for the Kaduna water well project.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Article 5 -->
+      <div class="col-md-6 col-lg-4 blog-grid-item" data-blog-category="water" data-stagger-item>
+        <a href="contact.html" class="blog-card d-block h-100">
+          <div class="img-wrap"><img src="images/img_16.webp" alt="Doctor examining child patient in mobile health van"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Water &amp; Health</span><span>5 min read</span></div>
+            <h3>Mobile Health Patrols in Jharkhand</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">How 2 mobile clinic vans delivered maternal checkups and immunization to 4,200 rural families.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Article 6 -->
+      <div class="col-md-6 col-lg-4 blog-grid-item" data-blog-category="empowerment" data-stagger-item>
+        <a href="contact.html" class="blog-card d-block h-100">
+          <div class="img-wrap"><img src="images/img_17.webp" alt="Women cooperative microfinance meeting"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Empowerment</span><span>8 min read</span></div>
+            <h3>Self-Help Cooperatives in Odisha</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">120 women entrepreneurs building micro-enterprises with community seed funding.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Article 7 (NEW) -->
+      <div class="col-md-6 col-lg-4 blog-grid-item" data-blog-category="field" data-stagger-item>
+        <a href="contact.html" class="blog-card d-block h-100">
+          <div class="img-wrap"><img src="images/img_18.webp" alt="Solar panel micro-grid setup"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Field Notes</span><span>5 min read</span></div>
+            <h3>Solar Micro-Grids Light Up Bihar Schools</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">14 off-grid rural schools now operating evening literacy classes powered by 100% clean solar energy.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Article 8 (NEW) -->
+      <div class="col-md-6 col-lg-4 blog-grid-item" data-blog-category="education" data-stagger-item>
+        <a href="contact.html" class="blog-card d-block h-100">
+          <div class="img-wrap"><img src="images/img_19.webp" alt="Youth vocational workshop training"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Education</span><span>6 min read</span></div>
+            <h3>Youth Vocational Skills Bootcamp</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Training 180 young adults in digital literacy, solar maintenance, and regional trade skills.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Article 9 -->
+      <div class="col-md-6 col-lg-4 blog-grid-item" data-blog-category="empowerment" data-stagger-item>
+        <a href="contact.html" class="blog-card d-block h-100">
+          <div class="img-wrap"><img src="images/img_20.webp" alt="Disaster preparedness volunteer team"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Empowerment</span><span>7 min read</span></div>
+            <h3>Training 2,000 Village Disaster First Responders</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Building resilient local volunteer corps equipped for rapid evacuation and medical triage.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Article 10 (NEW - Solar Micro-Grids) -->
+      <div class="col-md-6 col-lg-4 blog-grid-item" data-blog-category="environment" data-stagger-item>
+        <a href="contact.html" class="blog-card d-block h-100">
+          <div class="img-wrap"><img src="images/img_58.webp" alt="Rural solar panels installation"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Environment</span><span>5 min read</span></div>
+            <h3>Solar Micro-Grids: Powering Off-Grid Bihar Schools</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Replacing diesel generators with clean solar energy across 14 remote village schools and medical clinics.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Article 11 (NEW - Girls Digital Literacy) -->
+      <div class="col-md-6 col-lg-4 blog-grid-item" data-blog-category="education" data-stagger-item>
+        <a href="contact.html" class="blog-card d-block h-100">
+          <div class="img-wrap"><img src="images/img_59.webp" alt="Girls learning on computers in rural classroom"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Education</span><span>6 min read</span></div>
+            <h3>Rural Girls' Digital Literacy Hubs Launch</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Equipping 350 young women with tablet-based coding, mathematics, and entrepreneurship training.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Article 12 (NEW - Mobile Medical Patrols) -->
+      <div class="col-md-6 col-lg-4 blog-grid-item" data-blog-category="water" data-stagger-item>
+        <a href="contact.html" class="blog-card d-block h-100">
+          <div class="img-wrap"><img src="images/img_60.webp" alt="Mobile medical van field doctor"></div>
+          <div class="body">
+            <div class="blog-meta"><span>Water &amp; Health</span><span>8 min read</span></div>
+            <h3>Mobile Clinic Patrols Reach 4,000 Island Residents</h3>
+            <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Deploying riverboat medical units equipped with diagnostic labs and essential medicine to Sundarbans islands.</p>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEW EDITORIAL PODCAST & AUTHOR SPOTLIGHT ============ -->
+<section class="bg-canopy text-white py-5">
+  <div class="container-xl">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="eyebrow" style="background:rgba(244,179,36,0.2); color:var(--gold); border-color:var(--gold);">Field Audio Podcast</div>
+        <h2 style="color:var(--paper);">Listen to 'Voices from the Field' Podcast</h2>
+        <p class="mt-3" style="color:rgba(244,248,246,0.85); line-height:1.65;">Join host Meera Iyer as she interviews local village chiefs, drilling engineers, and NGO auditors on the real challenges of sustainable development.</p>
+        
+        <div class="card-stackly p-3 mt-4" style="background:rgba(255,255,255,0.08); border-radius:18px; border:1px solid rgba(255,255,255,0.15);">
+          <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-gold rounded-circle d-flex align-items-center justify-content-center" style="width:48px;height:48px;padding:0;"><i class="bi bi-play-fill fs-4"></i></button>
+            <div>
+              <div style="font-size:.9rem; font-weight:700; color:var(--paper);">Ep. 24 — Drilling Aquifers in Drought Seasons</div>
+              <div style="font-size:.78rem; color:var(--gold);">28 mins · Featuring Daniel Osei</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card-stackly p-4 p-md-5" style="background:var(--paper); color:var(--ink); border-radius:24px;">
+          <span class="eyebrow mb-2">Editorial Desk</span>
+          <h3 style="font-size:1.3rem;">Subscribe to Field Dispatches</h3>
+          <p class="mt-2" style="font-size:.88rem; color:var(--ink-soft);">Get bi-weekly unedited field reports, financial audit digests, and photo stories delivered straight to your inbox.</p>
+          <div class="mt-4">
+            <input type="email" class="form-control mb-3" placeholder="Enter your email address">
+            <button type="button" class="btn btn-gold w-100 py-3 font-weight-700">Join 14,200 Subscribers <i class="bi bi-envelope-check"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer-stackly">
+  <div class="container-xl">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <a href="index.html" class="navbar-brand">
+          <img src="logo_gold.webp" alt="Stackly Logo" class="brand-logo-img">
+        </a>
+        <p class="mt-3 tagline" style="max-width:320px;">A transparent giving platform connecting donors with vetted, high-impact community programs worldwide.</p>
+        <div class="social-row mt-4">
+          <a href="404.html"><i class="bi bi-facebook"></i></a>
+          <a href="404.html"><i class="bi bi-instagram"></i></a>
+          <a href="404.html"><i class="bi bi-twitter-x"></i></a>
+          <a href="404.html"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4 class="font-display" style="font-size:1.05rem;">Quick Links</h4>
+        <ul class="footer-links mt-3">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="donation.html">Donation</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4 class="font-display" style="font-size:1.05rem;">Explore</h4>
+        <ul class="footer-links mt-3">
+          <li><a href="404.html">Our Mission</a></li>
+          <li><a href="404.html">Get Involved</a></li>
+          <li><a href="404.html">Success Stories</a></li>
+          <li><a href="404.html">Transparency</a></li>
+          <li><a href="404.html">Volunteer</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h4 class="font-display" style="font-size:1.05rem;">Get in Touch</h4>
+        <div class="footer-contact-item">
+          <i class="bi bi-geo-alt"></i>
+          <span>MMR Complex, Chinna Thirupathi,<br>Salem, TN 636008</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-telephone"></i>
+          <span>+91 (0) 427 492 849</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-envelope"></i>
+          <span>support@stacklycloud.com</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-globe2"></i>
+          <a href="#" style="color:#FFFFFF; text-decoration:none;">www.stacklyfoundation.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Stackly Foundation. All rights reserved.</span>
+      <a href="404.html" class="text-gold" style="font-size:.85rem; text-decoration:underline;">Privacy &amp; Cookie Settings</a>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="back-to-top" aria-label="Back to top" onclick="event.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); return false;"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
